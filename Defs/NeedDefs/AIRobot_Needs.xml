@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework. -->
+<Defs>
+
+	<!-- The robot's energy. Vanilla eligibility: onlyIfCausedByHediff, enabled by the whole-body hediff
+	     AIRobot_PowerCore through its stage's enablesNeeds. No Harmony, cannot appear on other pawns.
+	     Robots have needsRest=false; the level of the old Rest need is carried over once by the save migration. -->
+	<NeedDef>
+		<defName>AIRobot_Battery</defName>
+		<needClass>AIRobot.Need_RobotBattery</needClass>
+		<label>battery</label>
+		<description>The charge left in the robot's battery. It drains while the robot works and refills at its recharge station. An empty battery shuts the robot down where it stands until it is carried back to its station.</description>
+		<onlyIfCausedByHediff>true</onlyIfCausedByHediff>
+		<colonistAndPrisonersOnly>false</colonistAndPrisonersOnly>
+		<minIntelligence>ToolUser</minIntelligence>
+		<showOnNeedList>true</showOnNeedList>
+		<baseLevel>1</baseLevel>
+		<major>true</major>
+		<listPriority>10000</listPriority>
+	</NeedDef>
+
+</Defs>

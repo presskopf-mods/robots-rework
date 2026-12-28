@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- AIRobotGenerator -->
+	<!-- AIRobotRechargeStation -->
+	<AIRobot_RobotIs>Robot:</AIRobot_RobotIs>
+	<AIRobot_Label_SpawnRobot>Activer</AIRobot_Label_SpawnRobot>
+	<AIRobot_SpawnRobot>Activer le robot.</AIRobot_SpawnRobot>
+	<AIRobot_Label_SendOwnerToRecharge>Désactiver</AIRobot_Label_SendOwnerToRecharge>
+	<AIRobot_SendOwnerToRecharge>Rappeler et désactiver le robot actif.</AIRobot_SendOwnerToRecharge>
+	<AIRobot_NoPower>Pas de batterie!</AIRobot_NoPower>
+	<AIRobot_Label_RecallAllRobots>Rappeler tous</AIRobot_Label_RecallAllRobots>
+	<AIRobot_RecallAllRobots>Rappeler et désactiver tous les robots actifs.</AIRobot_RecallAllRobots>
+	<AIRobot_Label_ActivateAllRobots>Activer tous</AIRobot_Label_ActivateAllRobots>
+	<AIRobot_ActivateAllRobots>Activer tous les robots disponibles.</AIRobot_ActivateAllRobots>
+	<AIRobot_RobotIsDestroyed>Le robot est détruit!</AIRobot_RobotIsDestroyed>
+	<AIRobot_Label_FindRobot>Trouver le robot</AIRobot_Label_FindRobot>
+	<AIRobot_FindRobot>Montrer la position du robot.</AIRobot_FindRobot>
+	<!-- AIRobot_MainButton -->
+	<AIRobot_MainTab_SendRobotToRecharge>Cliquez pour recharger le robot.</AIRobot_MainTab_SendRobotToRecharge>
+	<AIRobot_RenameRobot>Cliquez pour renommer ce robot.</AIRobot_RenameRobot>
+	<AIRobot_ShutDownRobot>Cliquez pour envoyer le robot à sa base pour arrêt.</AIRobot_ShutDownRobot>
+	<AIRobot_ShutDownAllRobots>Cliquez pour envoyer tous les robots à leur base pour arrêt.</AIRobot_ShutDownAllRobots>
+	<!-- AIRobot_destroyed -->
+	<AIRobot_RepairRobot>Réparer le robot</AIRobot_RepairRobot>
+	<AIRobot_RepairRobot_hint>Votre robot est endommagé. La réparation vous coûtera:</AIRobot_RepairRobot_hint>
+	<AIRobot_RepairRobotInProgress>La réparation est en cours..</AIRobot_RepairRobotInProgress>
+	<AIRobot_CannotRepairRobotIsActive>Le robot est actif -&gt; Veuillez le désactiver pour le réparer.</AIRobot_CannotRepairRobotIsActive>
+</LanguageData>

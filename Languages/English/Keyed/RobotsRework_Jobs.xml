@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Robots Rework: keys of the jobs, work givers and forced-work menu (prefix RR_Job_). -->
+<LanguageData>
+	<!-- Forced work for robots (right-click menu) -->
+	<RR_Job_CannotOrderShutDown>{0} is shut down and cannot take orders</RR_Job_CannotOrderShutDown>
+
+	<!-- Recovering shut-down robots -->
+	<RR_Job_RobotRecovered>{0} is back in {1}.</RR_Job_RobotRecovered>
+	<RR_Job_RecoverNoStation>{0} has no usable recharge station on this map</RR_Job_RecoverNoStation>
+	<RR_Job_RecoverStationFull>{0} already holds another robot</RR_Job_RecoverStationFull>
+
+	<!-- Repair and rebuild requests -->
+	<RR_Job_RepairNeedsCrafting>needs Crafting skill {0} or more</RR_Job_RepairNeedsCrafting>
+	<RR_Job_RepairMissingIngredients>missing materials: {0}</RR_Job_RepairMissingIngredients>
+</LanguageData>

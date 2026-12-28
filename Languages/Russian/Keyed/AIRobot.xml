@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- AIRobotGenerator -->
+	<!-- AIRobotRechargeStation -->
+	<AIRobot_RobotIs>Дрон:</AIRobot_RobotIs>
+	<AIRobot_Label_SpawnRobot>Активировать</AIRobot_Label_SpawnRobot>
+	<AIRobot_SpawnRobot>Активировать дрона.</AIRobot_SpawnRobot>
+	<AIRobot_Label_SendOwnerToRecharge>Деактивировать</AIRobot_Label_SendOwnerToRecharge>
+	<AIRobot_SendOwnerToRecharge>Отозвать и деактивировать активного дрона.</AIRobot_SendOwnerToRecharge>
+	<AIRobot_NoPower>Нет энергии!</AIRobot_NoPower>
+	<AIRobot_Label_RecallAllRobots>Отозвать всех</AIRobot_Label_RecallAllRobots>
+	<AIRobot_RecallAllRobots>Отозвать и деактивировать всех активных дронов.</AIRobot_RecallAllRobots>
+	<AIRobot_Label_ActivateAllRobots>Активировать всех</AIRobot_Label_ActivateAllRobots>
+	<AIRobot_ActivateAllRobots>Активировать всех доступных дронов.</AIRobot_ActivateAllRobots>
+	<AIRobot_RobotIsDestroyed>Дрон уничтожен!</AIRobot_RobotIsDestroyed>
+	<AIRobot_Label_FindRobot>Найти дрона</AIRobot_Label_FindRobot>
+	<AIRobot_FindRobot>Показывает положение дрона.</AIRobot_FindRobot>
+	<!-- AIRobot_MainButton -->
+	<AIRobot_MainTab_SendRobotToRecharge>Нажмите, чтобы отправить этого дрона на перезарядку.</AIRobot_MainTab_SendRobotToRecharge>
+	<AIRobot_RenameRobot>Нажмите, чтобы переименовать этого дрона.</AIRobot_RenameRobot>
+	<AIRobot_ShutDownRobot>Нажмите, чтобы отправить дрона на его док-станцию для выключения.</AIRobot_ShutDownRobot>
+	<AIRobot_ShutDownAllRobots>Нажмите, чтобы отправить всех дронов на свои док-станции для выключения.</AIRobot_ShutDownAllRobots>
+	<!-- AIRobot_destroyed -->
+	<AIRobot_RepairRobot>Отремонтировать дрона</AIRobot_RepairRobot>
+</LanguageData>

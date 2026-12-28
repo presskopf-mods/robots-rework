@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework. Content derived from Misc. Robots (Haplo) and Misc. Robots++ (cabmoomoo, Alaestor),
+     licensed CC BY-SA 4.0; see CREDITS.md. -->
+
+<Defs>
+
+	<!-- Abstract parents of all robots.
+	     Base_X2_AIRobot keeps its name (Misc. Robots), RPP_Bot / RPP_Bot_I..V are the Robots++ tier parents.
+	     Robots are vanilla colony mechs without CompOverseerSubject: no overseer, no bandwidth.
+	     List nodes (comps, tools, mechEnabledWorkTypes, robotSkills ...) concatenate through inheritance,
+	     so the concrete robots define the work-type lists and the tier parents define the skills, never both. -->
+
+	<ThingDef Class="AIRobot.X2_ThingDef_AIRobot" Name="Base_X2_AIRobot" Abstract="True">
+		<thingClass>AIRobot.X2_AIRobot</thingClass>
+		<category>Pawn</category>
+		<selectable>true</selectable>
+		<tickerType>Normal</tickerType>
+		<altitudeLayer>Pawn</altitudeLayer>
+		<useHitPoints>false</useHitPoints>
+		<hasTooltip>true</hasTooltip>
+		<soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+		<statBases>
+			<Flammability>0.5</Flammability>
+			<LeatherAmount>0</LeatherAmount>
+			<MeatAmount>0</MeatAmount>
+			<FilthRate>0</FilthRate>
+			<PsychicSensitivity>0</PsychicSensitivity>
+			<ToxicResistance>1</ToxicResistance>
+			<ToxicEnvironmentResistance>0.95</ToxicEnvironmentResistance>
+			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">1</VacuumResistance>
+			<Mass>15</Mass>
+			<ComfyTemperatureMin>-50</ComfyTemperatureMin>
+			<ComfyTemperatureMax>150</ComfyTemperatureMax>
+			<HypoxiaResistance MayRequire="kentington.saveourship2">1</HypoxiaResistance>
+			<DecompressionResistance MayRequire="kentington.saveourship2">1</DecompressionResistance>
+			<VacuumSpeedMultiplier MayRequire="kentington.saveourship2">2</VacuumSpeedMultiplier>
+			<ArmorRating_Blunt>0.05</ArmorRating_Blunt>
+			<ArmorRating_Sharp>0.35</ArmorRating_Sharp>
+			<ArmorRating_Heat>1.30</ArmorRating_Heat>
+		</statBases>
+		<receivesSignals>false</receivesSignals>
+		<inspectorTabs>
+			<li>ITab_Pawn_Health</li>
+			<li>ITab_Pawn_Needs</li>
+			<li>ITab_Pawn_Gear</li>
+		</inspectorTabs>
+		<comps>
+			<li>
+				<compClass>CompAttachBase</compClass>
+			</li>
+		</comps>
+		<drawGUIOverlay>true</drawGUIOverlay>
+		<race>
+			<renderTree>Misc</renderTree>
+			<allowedOnCaravan>false</allowedOnCaravan>
+			<thinkTreeMain>X2_AIRobot</thinkTreeMain>
+			<thinkTreeConstant>X2_AIRobotConstant</thinkTreeConstant>
+			<fleshType>Mechanoid</fleshType>
+			<body>AIRobot</body>
+			<needsRest>false</needsRest>
+			<foodType>None</foodType>
+			<intelligence>ToolUser</intelligence>
+			<makesFootprints>false</makesFootprints>
+			<nameCategory>HumanStandard</nameCategory>
+			<mateMtbHours>0</mateMtbHours>
+			<ageGenerationCurve>
+				<points>
+					<li>(0,0)</li>
+					<li>(1,100)</li>
+					<li>(5,50)</li>
+					<li>(20,0)</li>
+				</points>
+			</ageGenerationCurve>
+			<lifeExpectancy>50</lifeExpectancy>
+			<lifeStageAges>
+				<li>
+					<def>MechanoidFullyFormed</def>
+					<minAge>0</minAge>
+				</li>
+			</lifeStageAges>
+			<soundMeleeHitPawn>Pawn_Melee_MechanoidBash_HitPawn</soundMeleeHitPawn>
+			<soundMeleeHitBuilding>Pawn_Melee_MechanoidBash_HitBuilding</soundMeleeHitBuilding>
+			<soundMeleeMiss>Pawn_Melee_MechanoidBash_Miss</soundMeleeMiss>
+		</race>
+		<tools>
+			<li>
+				<label>left manipulator</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>4</power>
+				<cooldownTime>1.6</cooldownTime>
+				<linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+				<chanceFactor>1.0</chanceFactor>
+			</li>
+			<li>
+				<label>right manipulator</label>
+				<capacities>
+					<li>Cut</li>
+				</capacities>
+				<power>4</power>
+				<cooldownTime>1.6</cooldownTime>
+				<linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+				<chanceFactor>0.8</chanceFactor>
+			</li>
+			<li>
+				<label>head</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>3</power>
+				<cooldownTime>2.5</cooldownTime>
+				<linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+				<ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+				<chanceFactor>0.2</chanceFactor>
+			</li>
+		</tools>
+		<butcherProducts>
+			<Steel>5</Steel>
+		</butcherProducts>
+	</ThingDef>
+
+	<!--******** META (Robots++) ********-->
+	<!-- The old def-level <verbs> Verb_BeatFire is gone: robots fight fire through the Firefighter work type. -->
+
+	<ThingDef Abstract="True" Name="RPP_Bot" ParentName="Base_X2_AIRobot" Class="AIRobot.X2_ThingDef_AIRobot">
+		<uiIconPath>Things/Pawn/Humanlike/UI/IconHuman</uiIconPath>
+		<race>
+			<baseBodySize>0.6</baseBodySize>
+			<baseHungerRate>0.5</baseHungerRate>
+			<baseHealthScale>0.6</baseHealthScale>
+		</race>
+		<statBases>
+			<ComfyTemperatureMin>-110</ComfyTemperatureMin>
+			<ComfyTemperatureMax>110</ComfyTemperatureMax>
+		</statBases>
+		<recipes></recipes>
+		<allowLearning>false</allowLearning>
+	</ThingDef>
+
+	<!--******** TIER META ********-->
+
+	<ThingDef Abstract="True" Name="RPP_Bot_I" ParentName="RPP_Bot" Class="AIRobot.X2_ThingDef_AIRobot">
+		<statBases>
+			<MarketValue>1000</MarketValue>
+			<MoveSpeed>4.00</MoveSpeed>
+			<Flammability>1.0</Flammability>
+			<CarryingCapacity>100</CarryingCapacity>
+			<WorkSpeedGlobal>1</WorkSpeedGlobal>
+		</statBases>
+		<robotSkills>
+			<li><skillDef>Medicine</skillDef><level>4</level><passion>Minor</passion></li>
+			<li><skillDef>Cooking</skillDef><level>4</level><passion>Minor</passion></li>
+			<li><skillDef>Plants</skillDef><level>4</level><passion>Minor</passion></li>
+			<li><skillDef>Construction</skillDef><level>4</level><passion>Minor</passion></li>
+			<li><skillDef>Mining</skillDef><level>4</level><passion>Minor</passion></li>
+			<li><skillDef>Crafting</skillDef><level>4</level><passion>Minor</passion></li>
+			<li><skillDef>Social</skillDef><level>4</level><passion>Minor</passion></li>
+			<li><skillDef>Intellectual</skillDef><level>4</level><passion>Minor</passion></li>
+			<li><skillDef>Animals</skillDef><level>4</level><passion>Minor</passion></li>
+		</robotSkills>
+		<race>
+			<mechFixedSkillLevel>4</mechFixedSkillLevel>
+		</race>
+	</ThingDef>
+
+	<ThingDef Abstract="True" Name="RPP_Bot_II" ParentName="RPP_Bot" Class="AIRobot.X2_ThingDef_AIRobot">
+		<statBases>
+			<MarketValue>1000</MarketValue>
+			<MoveSpeed>5.00</MoveSpeed>
+			<Flammability>0.7</Flammability>
+			<CarryingCapacity>200</CarryingCapacity>
+			<WorkSpeedGlobal>2</WorkSpeedGlobal>
+		</statBases>
+		<robotSkills>
+			<li><skillDef>Medicine</skillDef><level>8</level><passion>Minor</passion></li>
+			<li><skillDef>Cooking</skillDef><level>8</level><passion>Minor</passion></li>
+			<li><skillDef>Plants</skillDef><level>8</level><passion>Minor</passion></li>
+			<li><skillDef>Construction</skillDef><level>8</level><passion>Minor</passion></li>
+			<li><skillDef>Mining</skillDef><level>8</level><passion>Minor</passion></li>
+			<li><skillDef>Crafting</skillDef><level>8</level><passion>Minor</passion></li>
+			<li><skillDef>Social</skillDef><level>8</level><passion>Minor</passion></li>
+			<li><skillDef>Intellectual</skillDef><level>8</level><passion>Minor</passion></li>
+			<li><skillDef>Animals</skillDef><level>8</level><passion>Minor</passion></li>
+		</robotSkills>
+		<race>
+			<mechFixedSkillLevel>8</mechFixedSkillLevel>
+		</race>
+	</ThingDef>
+
+	<ThingDef Abstract="True" Name="RPP_Bot_III" ParentName="RPP_Bot" Class="AIRobot.X2_ThingDef_AIRobot">
+		<statBases>
+			<MarketValue>1000</MarketValue>
+			<MoveSpeed>7.00</MoveSpeed>
+			<CarryingCapacity>300</CarryingCapacity>
+			<Flammability>0.3</Flammability>
+			<WorkSpeedGlobal>2.5</WorkSpeedGlobal>
+		</statBases>
+		<robotSkills>
+			<li><skillDef>Medicine</skillDef><level>13</level><passion>Minor</passion></li>
+			<li><skillDef>Cooking</skillDef><level>13</level><passion>Minor</passion></li>
+			<li><skillDef>Plants</skillDef><level>13</level><passion>Minor</passion></li>
+			<li><skillDef>Construction</skillDef><level>13</level><passion>Minor</passion></li>
+			<li><skillDef>Mining</skillDef><level>13</level><passion>Minor</passion></li>
+			<li><skillDef>Crafting</skillDef><level>13</level><passion>Minor</passion></li>
+			<li><skillDef>Social</skillDef><level>13</level><passion>Minor</passion></li>
+			<li><skillDef>Intellectual</skillDef><level>13</level><passion>Minor</passion></li>
+			<li><skillDef>Animals</skillDef><level>13</level><passion>Minor</passion></li>
+		</robotSkills>
+		<race>
+			<mechFixedSkillLevel>13</mechFixedSkillLevel>
+		</race>
+	</ThingDef>
+
+	<ThingDef Abstract="True" Name="RPP_Bot_IV" ParentName="RPP_Bot" Class="AIRobot.X2_ThingDef_AIRobot">
+		<statBases>
+			<MarketValue>1000</MarketValue>
+			<MoveSpeed>10.0</MoveSpeed>
+			<CarryingCapacity>400</CarryingCapacity>
+			<Flammability>0.0</Flammability>
+			<WorkSpeedGlobal>3</WorkSpeedGlobal>
+		</statBases>
+		<robotSkills>
+			<li><skillDef>Medicine</skillDef><level>16</level><passion>Minor</passion></li>
+			<li><skillDef>Cooking</skillDef><level>16</level><passion>Minor</passion></li>
+			<li><skillDef>Plants</skillDef><level>16</level><passion>Minor</passion></li>
+			<li><skillDef>Construction</skillDef><level>16</level><passion>Minor</passion></li>
+			<li><skillDef>Mining</skillDef><level>16</level><passion>Minor</passion></li>
+			<li><skillDef>Crafting</skillDef><level>16</level><passion>Minor</passion></li>
+			<li><skillDef>Social</skillDef><level>16</level><passion>Minor</passion></li>
+			<li><skillDef>Intellectual</skillDef><level>16</level><passion>Minor</passion></li>
+			<li><skillDef>Animals</skillDef><level>16</level><passion>Minor</passion></li>
+		</robotSkills>
+		<race>
+			<mechFixedSkillLevel>16</mechFixedSkillLevel>
+		</race>
+	</ThingDef>
+
+	<ThingDef Abstract="True" Name="RPP_Bot_V" ParentName="RPP_Bot" Class="AIRobot.X2_ThingDef_AIRobot">
+		<statBases>
+			<MarketValue>1000</MarketValue>
+			<MoveSpeed>15.0</MoveSpeed>
+			<CarryingCapacity>500</CarryingCapacity>
+			<Flammability>0.0</Flammability>
+			<WorkSpeedGlobal>4</WorkSpeedGlobal>
+		</statBases>
+		<robotSkills>
+			<li><skillDef>Medicine</skillDef><level>20</level><passion>Minor</passion></li>
+			<li><skillDef>Cooking</skillDef><level>20</level><passion>Minor</passion></li>
+			<li><skillDef>Plants</skillDef><level>20</level><passion>Minor</passion></li>
+			<li><skillDef>Construction</skillDef><level>20</level><passion>Minor</passion></li>
+			<li><skillDef>Mining</skillDef><level>20</level><passion>Minor</passion></li>
+			<li><skillDef>Crafting</skillDef><level>20</level><passion>Minor</passion></li>
+			<li><skillDef>Social</skillDef><level>20</level><passion>Minor</passion></li>
+			<li><skillDef>Intellectual</skillDef><level>20</level><passion>Minor</passion></li>
+			<li><skillDef>Animals</skillDef><level>20</level><passion>Minor</passion></li>
+		</robotSkills>
+		<race>
+			<mechFixedSkillLevel>20</mechFixedSkillLevel>
+		</race>
+	</ThingDef>
+
+</Defs>

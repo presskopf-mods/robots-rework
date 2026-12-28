@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework: the new jobs. The jobs kept from Misc. Robots are in AIRobot_JobDefs.xml. -->
+<Defs>
+
+	<!-- A robot with an empty battery lies down where it stands (nothing dropped) until the core ends the job. -->
+	<JobDef>
+		<defName>AIRobot_SelfShutdown</defName>
+		<driverClass>AIRobot.JobDriver_RobotSelfShutdown</driverClass>
+		<reportString>shut down (empty battery).</reportString>
+		<casualInterruptible>false</casualInterruptible>
+		<playerInterruptible>false</playerInterruptible>
+		<allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+		<neverShowWeapon>true</neverShowWeapon>
+	</JobDef>
+
+	<!-- A robot docks in its recharge station (TargetA) to shelter from a threat (not player-forced; the station marks it
+	     as sheltering after docking and releases it after the all-clear). Same driver as AIRobot_GoDespawn. -->
+	<JobDef>
+		<defName>AIRobot_ShelterDock</defName>
+		<driverClass>AIRobot.X2_JobDriver_GoDespawning</driverClass>
+		<reportString>taking shelter in TargetA.</reportString>
+		<casualInterruptible>false</casualInterruptible>
+		<allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+	</JobDef>
+
+	<!-- A colonist carries a shut-down robot (TargetA) to its recharge station (TargetB). -->
+	<JobDef>
+		<defName>AIRobot_RecoverRobot</defName>
+		<driverClass>AIRobot.JobDriver_RecoverRobot</driverClass>
+		<reportString>carrying TargetA to its station.</reportString>
+		<allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+	</JobDef>
+
+	<!-- A colonist brings the missing repair ingredients to the station (TargetA). -->
+	<JobDef>
+		<defName>AIRobot_DeliverRepairIngredients</defName>
+		<driverClass>AIRobot.JobDriver_DeliverRepairIngredients</driverClass>
+		<reportString>delivering repair materials to TargetA.</reportString>
+		<allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+	</JobDef>
+
+	<!-- A colonist works the repair of the robot at the station (TargetA). -->
+	<JobDef>
+		<defName>AIRobot_WorkRepair</defName>
+		<driverClass>AIRobot.JobDriver_WorkRepair</driverClass>
+		<reportString>repairing the robot at TargetA.</reportString>
+		<allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+	</JobDef>
+
+</Defs>

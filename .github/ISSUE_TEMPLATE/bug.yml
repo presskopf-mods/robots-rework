@@ -1,0 +1,43 @@
+name: Bug report
+description: Something does not work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Logs and saves can contain your user name, folder paths or account names.
+        Please remove them before you post anything.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      placeholder: |
+        1. Start a new game with only this mod, Harmony and Biotech
+        2. …
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Game version and mod version
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other active mods
+      description: Does it also happen with only this mod and its requirements?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Error text from the log
+      description: Only the relevant lines, without personal data.
+      render: text

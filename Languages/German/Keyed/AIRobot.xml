@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- AIRobotGenerator -->
+	<!-- AIRobotRechargeStation -->
+	<AIRobot_RobotIs>Roboter:</AIRobot_RobotIs>
+	<AIRobot_Label_SpawnRobot>Aktivieren</AIRobot_Label_SpawnRobot>
+	<AIRobot_SpawnRobot>Roboter aktivieren.</AIRobot_SpawnRobot>
+	<AIRobot_Label_SendOwnerToRecharge>Deaktivieren</AIRobot_Label_SendOwnerToRecharge>
+	<AIRobot_SendOwnerToRecharge>Roboter zurückrufen und deaktivieren.</AIRobot_SendOwnerToRecharge>
+	<AIRobot_NoPower>Kein Strom!</AIRobot_NoPower>
+	<AIRobot_Label_RecallAllRobots>Alle Deaktivieren</AIRobot_Label_RecallAllRobots>
+	<AIRobot_RecallAllRobots>Alle Roboter zurückrufen und deaktivieren.</AIRobot_RecallAllRobots>
+	<AIRobot_Label_ActivateAllRobots>Alle Aktivieren</AIRobot_Label_ActivateAllRobots>
+	<AIRobot_ActivateAllRobots>Alle verfügbaren Roboter aktivieren.</AIRobot_ActivateAllRobots>
+	<AIRobot_RobotIsDestroyed>Roboter wurde zerstört!</AIRobot_RobotIsDestroyed>
+	<AIRobot_Label_FindRobot>Finde Roboter</AIRobot_Label_FindRobot>
+	<AIRobot_FindRobot>Zeigt die Position des Roboters.</AIRobot_FindRobot>
+	<!-- AIRobot_MainButton -->
+	<AIRobot_MainTab_SendRobotToRecharge>Klicken um den Roboter zum Aufladen zu schicken.</AIRobot_MainTab_SendRobotToRecharge>
+	<AIRobot_RenameRobot>Klicke, um diesem Roboter einen neuen Namen zu geben.</AIRobot_RenameRobot>
+	<AIRobot_ShutDownRobot>Klicke, um den Roboter zum Abschalten zurück zur Basis zu schicken.</AIRobot_ShutDownRobot>
+	<AIRobot_ShutDownAllRobots>Klicke, um alle Roboter zum Abschalten zurück auf ihre Basis zu schicken.</AIRobot_ShutDownAllRobots>
+	<!-- AIRobot_destroyed -->
+	<AIRobot_RepairRobot>Repariere Roboter</AIRobot_RepairRobot>
+	<AIRobot_RepairRobot_hint>Dein Roboter ist beschädigt. Die Reparatur kostet:</AIRobot_RepairRobot_hint>
+	<AIRobot_RepairRobotInProgress>Reparaturauftrag ist aktiv..</AIRobot_RepairRobotInProgress>
+	<AIRobot_CannotRepairRobotIsActive>Roboter ist aktiv -&gt; Zur Reparatur bitte deaktivieren.</AIRobot_CannotRepairRobotIsActive>
+	<!-- AIRobot_Info -->
+	<AIRobot_Battery>Batterie:</AIRobot_Battery>
+</LanguageData>

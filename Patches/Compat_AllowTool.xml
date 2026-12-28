@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework compat: Allow Tool. HaulingUrgent for all hauler tiers and all Omni bots.
+     Derived from Misc. Robots++ (cabmoomoo, Alaestor), CC BY-SA 4.0; see CREDITS.md.
+     Robots take their work types from race.mechEnabledWorkTypes and race.mechWorkTypePriorities, so both lists are
+     extended. Gated only on the work type def, whichever mod or fork adds it, so the patch is inert without it; a list
+     that already has the entry is left alone. -->
+<Patch>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/WorkTypeDef[defName="HaulingUrgent"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>Defs/ThingDef[
+						defName="AIRobot_Hauler" or
+						defName="AIRobot_Hauler_II" or
+						defName="AIRobot_Hauler_III" or
+						defName="AIRobot_Hauler_IV" or
+						defName="AIRobot_Hauler_V" or
+						defName="RPP_Bot_Omni_I" or
+						defName="RPP_Bot_Omni_II" or
+						defName="RPP_Bot_Omni_III" or
+						defName="RPP_Bot_Omni_IV" or
+						defName="RPP_Bot_Omni_V"
+					]/race/mechEnabledWorkTypes[not(li="HaulingUrgent")]</xpath>
+					<value>
+						<li>HaulingUrgent</li>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>Defs/ThingDef[
+						defName="AIRobot_Hauler" or
+						defName="AIRobot_Hauler_II" or
+						defName="AIRobot_Hauler_III" or
+						defName="AIRobot_Hauler_IV" or
+						defName="AIRobot_Hauler_V" or
+						defName="RPP_Bot_Omni_I" or
+						defName="RPP_Bot_Omni_II" or
+						defName="RPP_Bot_Omni_III" or
+						defName="RPP_Bot_Omni_IV" or
+						defName="RPP_Bot_Omni_V"
+					]/race/mechWorkTypePriorities[not(HaulingUrgent)]</xpath>
+					<value>
+						<HaulingUrgent>1</HaulingUrgent>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+</Patch>

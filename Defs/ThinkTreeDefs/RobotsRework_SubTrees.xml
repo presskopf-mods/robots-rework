@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework. Derived from Misc. Robots (Haplo), CC BY-SA 4.0; see CREDITS.md. -->
+<Defs>
+
+	<ThinkTreeDef>
+		<defName>AIRobot_BurningResponse</defName>
+		<thinkRoot Class="ThinkNode_ConditionalBurning">
+			<subNodes>
+				<li Class="JobGiver_JumpInWater" />
+				<li Class="JobGiver_ExtinguishSelf" />
+			</subNodes>
+		</thinkRoot>
+	</ThinkTreeDef>
+
+	<ThinkTreeDef>
+		<defName>AIRobot_LordDuty</defName>
+		<thinkRoot Class="ThinkNode_ConditionalHasLordDuty">
+			<subNodes>
+				<li Class="AIRobot.JobGiver_RobotLeaveLord" />
+			</subNodes>
+		</thinkRoot>
+	</ThinkTreeDef>
+
+	<ThinkTreeDef>
+		<defName>AIRobot_LordDutyConstant</defName>
+		<thinkRoot Class="ThinkNode_ConditionalHasLordDuty">
+			<subNodes>
+				<li Class="AIRobot.JobGiver_RobotLeaveLord" />
+			</subNodes>
+		</thinkRoot>
+	</ThinkTreeDef>
+
+</Defs>

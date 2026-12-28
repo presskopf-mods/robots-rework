@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- AIRobotGenerator -->
+	<!--AIRobotRechargeStation -->
+	<AIRobot_RobotIs>機器人：</AIRobot_RobotIs>
+	<AIRobot_Label_SpawnRobot>啟動</AIRobot_Label_SpawnRobot>
+	<AIRobot_SpawnRobot>啟動機器人。</AIRobot_SpawnRobot>
+	<AIRobot_Label_SendOwnerToRecharge>停用</AIRobot_Label_SendOwnerToRecharge>
+	<AIRobot_SendOwnerToRecharge>召回並停用已啟動的機器人。</AIRobot_SendOwnerToRecharge>
+	<AIRobot_NoPower>未通電！</AIRobot_NoPower>
+	<AIRobot_Label_RecallAllRobots>全部召回</AIRobot_Label_RecallAllRobots>
+	<AIRobot_RecallAllRobots>召回並停用所有已啟動的機器人。</AIRobot_RecallAllRobots>
+	<AIRobot_Label_ActivateAllRobots>全部啟動</AIRobot_Label_ActivateAllRobots>
+	<AIRobot_ActivateAllRobots>啟動全部可啟動的機器人。</AIRobot_ActivateAllRobots>
+	<AIRobot_RobotIsDestroyed>機器人被摧毀了！</AIRobot_RobotIsDestroyed>
+	<AIRobot_Label_FindRobot>尋找機器人</AIRobot_Label_FindRobot>
+	<AIRobot_FindRobot>顯示機器人位置</AIRobot_FindRobot>
+	<!-- AIRobot_MainButton -->
+	<AIRobot_MainTab_SendRobotToRecharge>點擊後機器人會前往充電充電基站</AIRobot_MainTab_SendRobotToRecharge>
+	<AIRobot_RenameRobot>點擊以重新命名機器人</AIRobot_RenameRobot>
+	<AIRobot_ShutDownRobot>點擊後機器人將回到基站並且關機</AIRobot_ShutDownRobot>
+	<AIRobot_ShutDownAllRobots>點擊後所有機器人將回到基站並且關機</AIRobot_ShutDownAllRobots>
+	<!--AIRobot_destroyed -->
+	<AIRobot_RepairRobot>重設機器人</AIRobot_RepairRobot>
+	<AIRobot_RepairRobot_hint>你的機器人受損了，修理將花費：</AIRobot_RepairRobot_hint>
+	<AIRobot_RepairRobotInProgress>正在修復中..</AIRobot_RepairRobotInProgress>
+	<AIRobot_CannotRepairRobotIsActive>機器人運作中-&gt;請關閉以進行修復</AIRobot_CannotRepairRobotIsActive>
+	<!--AIRobot_Info -->
+	<AIRobot_Battery>電池：</AIRobot_Battery>
+</LanguageData>

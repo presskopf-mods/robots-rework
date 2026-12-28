@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework. Content derived from Misc. Robots (Haplo) and Misc. Robots++ (cabmoomoo, Alaestor),
+     licensed CC BY-SA 4.0; see CREDITS.md. -->
+
+<Defs>
+
+	<ThingCategoryDef>
+		<defName>Robots</defName>
+		<label>robots</label>
+		<parent>Items</parent>
+	</ThingCategoryDef>
+
+	<ThingCategoryDef>
+		<defName>RPP_Matrices</defName>
+		<label>matrices</label>
+		<parent>Robots</parent>
+	</ThingCategoryDef>
+
+	<ThingCategoryDef>
+		<defName>RPP_Base_Stations</defName>
+		<label>robots</label>
+		<parent>Buildings</parent>
+	</ThingCategoryDef>
+
+</Defs>

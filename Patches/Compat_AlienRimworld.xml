@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework compat: Alien | Rimworld (niz.xenomorphtype, workshop 3596077324). The four extraction work givers
+     XMT_ExtractJelly / Resin / Acid / Pheromone are Doctor work and open to mechs, so ER and Omni robots would take them.
+     A failed extraction spills acid, and robots start with a poor chance. The patch sets canBeDoneByMechs to false.
+     This closes the four extractions to EVERY mech, not only to robots: other doctor mechs such as the Paramedic no longer do
+     them either, although they can succeed once XMT_Acid_Utilization is researched. Colonists are not affected. The flag is
+     set in XML so that it also holds when the robots' own work rule (Patch_WorkGiverMechPolicy) could not be installed.
+     Gated on the defs, not on the mod's name; load order does not matter; a def that already sets the flag is left alone. -->
+<Patch>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/WorkGiverDef[defName="XMT_ExtractResin"]</xpath>
+		<match Class="PatchOperationSequence">
+			<success>Always</success>
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/WorkGiverDef[
+						(defName="XMT_ExtractJelly" or defName="XMT_ExtractResin" or defName="XMT_ExtractAcid" or defName="XMT_ExtractPheromone")
+						and not(canBeDoneByMechs)
+					]</xpath>
+					<value>
+						<canBeDoneByMechs>false</canBeDoneByMechs>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+</Patch>

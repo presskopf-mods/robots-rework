@@ -1,0 +1,24 @@
+<Project>
+  <!-- Shared build settings (imported by Sdk.props). See BUILDING.md. -->
+  <PropertyGroup>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <EnableSourceLink>false</EnableSourceLink>
+    <!-- PathMap separates entries with "," and source from target with "="; both are doubled inside the path. -->
+    <RobotsRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))</RobotsRoot>
+    <PathMap>$(RobotsRoot.Replace(',', ',,').Replace('=', '=='))=/_</PathMap>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <MSBuildTreatWarningsAsErrors>true</MSBuildTreatWarningsAsErrors>
+    <!-- .NET analyzers from the SDK (no NuGet package). Rules switched off, because the game's conventions need the
+         opposite: CA1707 underscores and CA1708 names differing only in case (type and field names are part of the save
+         contract), CA1051 and CA2211 visible fields (defs, DefOf classes and saved objects are plain public fields),
+         CA1016 assembly version (the mod version is in About.xml). CA1859: a Harmony transpiler returns
+         IEnumerable<CodeInstruction>. -->
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>8.0</AnalysisLevel>
+    <AnalysisMode>Recommended</AnalysisMode>
+    <NoWarn>$(NoWarn);CA1016;CA1051;CA1707;CA1708;CA1859;CA2211</NoWarn>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework. Derived from Misc. Robots++ (cabmoomoo, Alaestor), CC BY-SA 4.0; see CREDITS.md. -->
+<Defs>
+
+	<WorkGiverDef>
+		<defName>DoBills_RPP_Robotics</defName>
+		<label>do bills at robotics table</label>
+		<giverClass>WorkGiver_DoBill</giverClass>
+		<workType>Crafting</workType>
+		<priorityInType>100</priorityInType>
+		<fixedBillGiverDefs>
+			<li>Table_RPP_RoboticsBench</li>
+		</fixedBillGiverDefs>
+		<verb>produce</verb>
+		<gerund>producing</gerund>
+		<requiredCapacities>
+			<li>Manipulation</li>
+		</requiredCapacities>
+		<prioritizeSustains>true</prioritizeSustains>
+	</WorkGiverDef>
+
+</Defs>

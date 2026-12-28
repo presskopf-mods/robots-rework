@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework. Derived from Misc. Robots (Haplo), CC BY-SA 4.0; see CREDITS.md. -->
+<Defs>
+
+	<WorkGiverDef>
+		<defName>DoBillAIRobotRepairAtStation</defName>
+		<label>Repairing Robot</label>
+		<giverClass>AIRobot.X2_WorkGiver_AIRobot_RepairRobot</giverClass>
+		<workType>Crafting</workType>
+		<priorityInType>101</priorityInType>
+		<verb>repair</verb>
+		<gerund>repairing</gerund>
+		<requiredCapacities>
+			<li>Manipulation</li>
+		</requiredCapacities>
+		<nonColonistsCanDo>false</nonColonistsCanDo>
+		<!-- The giver class refuses robots itself; the flag keeps vanilla UIs and the mech work lists consistent. -->
+		<canBeDoneByMechs>false</canBeDoneByMechs>
+	</WorkGiverDef>
+
+</Defs>

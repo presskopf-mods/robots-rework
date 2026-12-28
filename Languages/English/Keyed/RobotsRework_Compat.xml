@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Robots Rework: keys of the vanilla and mod compatibility patches (prefix RR_). -->
+<LanguageData>
+	<!-- Caravan guard: a colonist left the map carrying a robot -->
+	<RR_RobotDroppedAtExit>{1} left the map and put {0} down: robots never travel in caravans.</RR_RobotDroppedAtExit>
+
+	<!-- Stat explanation (WorkSpeedGlobal) for the precept offset that robots take from the primary ideo -->
+	<RR_StatPart_IdeoMechOffset>Mechanoid labor (colony ideoligion)</RR_StatPart_IdeoMechOffset>
+
+	<!-- Vanilla Ideology Expanded - Memes and Structures: Mechacker self-destruct aimed at an own robot -->
+	<RR_MechackerRobotRefused>{0} is one of your robots and cannot be self-destructed.</RR_MechackerRobotRefused>
+</LanguageData>

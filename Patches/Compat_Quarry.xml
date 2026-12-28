@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework compat: Quarry. QuarryMining for builder bots and Omni V.
+     Derived from Misc. Robots++ (cabmoomoo, Alaestor), CC BY-SA 4.0; see CREDITS.md.
+     Robots take their work types from race.mechEnabledWorkTypes and race.mechWorkTypePriorities, so both lists are
+     extended. Gated only on the work type def, whichever mod or fork adds it, so the patch is inert without it; a list
+     that already has the entry is left alone. -->
+<Patch>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/WorkTypeDef[defName="QuarryMining"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>Defs/ThingDef[
+						defName="RPP_Bot_Builder_I" or
+						defName="RPP_Bot_Builder_II" or
+						defName="RPP_Bot_Builder_III" or
+						defName="RPP_Bot_Builder_IV" or
+						defName="RPP_Bot_Builder_V" or
+						defName="RPP_Bot_Omni_V"
+					]/race/mechEnabledWorkTypes[not(li="QuarryMining")]</xpath>
+					<value>
+						<li>QuarryMining</li>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>Defs/ThingDef[
+						defName="RPP_Bot_Builder_I" or
+						defName="RPP_Bot_Builder_II" or
+						defName="RPP_Bot_Builder_III" or
+						defName="RPP_Bot_Builder_IV" or
+						defName="RPP_Bot_Builder_V" or
+						defName="RPP_Bot_Omni_V"
+					]/race/mechWorkTypePriorities[not(QuarryMining)]</xpath>
+					<value>
+						<QuarryMining>3</QuarryMining>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+</Patch>

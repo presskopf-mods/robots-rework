@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework. Derived from Misc. Robots (Haplo), CC BY-SA 4.0; see CREDITS.md.
+     Columns of the Robots tab. Names that exist in Misc. Robots keep their defName. -->
+<Defs>
+
+	<!-- Rename button. -->
+	<PawnColumnDef>
+		<defName>AIRobot_Rename</defName>
+		<workerClass>AIRobot.X2_PawnColumnWorker_Rename</workerClass>
+		<widthPriority>30</widthPriority>
+	</PawnColumnDef>
+
+	<!-- Name with icon and health bar; click jumps to the robot (or to its station while it is docked). -->
+	<PawnColumnDef>
+		<defName>AIRobot_Label</defName>
+		<workerClass>AIRobot.X2_PawnColumnWorker_Label</workerClass>
+		<showIcon>true</showIcon>
+		<sortable>true</sortable>
+		<widthPriority>100</widthPriority>
+	</PawnColumnDef>
+
+	<!-- Battery level; click sends the robot to recharge. -->
+	<PawnColumnDef>
+		<defName>AIRobot_Charge</defName>
+		<label>battery</label>
+		<workerClass>AIRobot.X2_PawnColumnWorker_Charge</workerClass>
+		<sortable>true</sortable>
+		<widthPriority>60</widthPriority>
+	</PawnColumnDef>
+
+	<!-- State (working, charging, standby, shut down, docked, no station); click jumps to the station. -->
+	<PawnColumnDef>
+		<defName>AIRobot_State</defName>
+		<label>state</label>
+		<workerClass>AIRobot.X2_PawnColumnWorker_State</workerClass>
+		<sortable>true</sortable>
+		<widthPriority>50</widthPriority>
+	</PawnColumnDef>
+
+	<!-- Deactivate (recall into the station) / activate (release from the station); the header holds the
+	     shut down all / activate all buttons. -->
+	<PawnColumnDef>
+		<defName>AIRobot_Activation</defName>
+		<workerClass>AIRobot.X2_PawnColumnWorker_Activation</workerClass>
+		<widthPriority>20</widthPriority>
+	</PawnColumnDef>
+
+	<!-- Allowed area. Own column: the vanilla one shows no controls for mechs without an overseer. -->
+	<PawnColumnDef>
+		<defName>AIRobot_AllowedAreaWide</defName>
+		<label>allowed area</label>
+		<workerClass>AIRobot.X2_PawnColumnWorker_AllowedAreaWide</workerClass>
+		<sortable>true</sortable>
+		<widthPriority>10</widthPriority>
+	</PawnColumnDef>
+
+</Defs>

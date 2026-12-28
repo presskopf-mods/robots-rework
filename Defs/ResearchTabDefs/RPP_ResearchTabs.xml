@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework. Derived from Misc. Robots++ (cabmoomoo, Alaestor), CC BY-SA 4.0; see CREDITS.md. -->
+<Defs>
+	<ResearchTabDef>
+		<defName>RPP_Reasearch_Tab</defName>
+		<label>Robotics ++</label>
+		<generalTitle>Robotics Research</generalTitle>
+		<generalDescription>Delve into the power of automation with tiered robots. While you can start with simple electronics, you'll need to master greater technologies before you can begin work on more advanced tiers of robotics.</generalDescription>
+	</ResearchTabDef>
+</Defs>

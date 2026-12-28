@@ -1,0 +1,241 @@
+# Who made what, for the REUSE specification (https://reuse.software). Everything is under CC BY-SA 4.0. CREDITS.md tells it
+# in words. Haplo wrote Misc. Robots; Alaestor, Hultis, VeteranXT and cabmoomoo made Misc. Robots++. When several entries match a
+# file, the last one counts. Definitions, texts and pictures are listed without a catch-all entry, so a new file there is noticed.
+version = 1
+SPDX-PackageName = "Robots Rework"
+SPDX-PackageSupplier = "presskopf-mods"
+
+# --- own: texts, build, checks, code ---
+[[annotations]]
+path = [
+    "README.md",
+    "CHANGELOG.md",
+    "CREDITS.md",
+    "BUILDING.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "REUSE.toml",
+    ".gitignore",
+    ".github/**",
+    ".gitea/**",
+    "global.json",
+    "Mod.slnx",
+    ".oeffentlich-ci.toml",
+    "LoadFolders.xml",
+    "About/About.xml",
+    "About/PublishedFileId.txt",
+    "veroeffentlichung/**",
+    "tools/**",
+    "Source/**",
+]
+SPDX-FileCopyrightText = "2026 presskopf-mods"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# --- code written anew, with classes, saved keys or rules of Misc. Robots ---
+[[annotations]]
+path = [
+    "Source/Core/X2_*.cs",
+    "Source/Core/RobotRepair*.cs",
+    "Source/Defs/X2_*.cs",
+    "Source/Jobs/X2_*.cs",
+    "Source/Legacy/X2_*.cs",
+    "Source/Legacy/MinifiedThing_AIRobot.cs",
+    "Source/UI/X2_MainTabWindow_Robots.cs",
+    "Source/UI/X2_PawnColumnWorker_AllowedAreaWide.cs",
+    "Source/UI/X2_PawnColumnWorker_Charge.cs",
+    "Source/UI/X2_PawnColumnWorker_Rename.cs",
+    "Source/Core/Need_RobotBattery.cs",
+    "Source/Core/RobotFactory.cs",
+    "Source/Core/RobotMotes.cs",
+    "Source/Core/RobotNaming.cs",
+    "Source/Core/RobotRefunds.cs",
+    "Source/Jobs/JobDriver_DeliverRepairIngredients.cs",
+    "Source/Jobs/JobDriver_WorkRepair.cs",
+    "Source/Jobs/JobGiver_RobotLeaveLord.cs",
+    "Source/Jobs/RobotJobUtility.cs",
+    "Source/Jobs/ThinkNode_RobotIdleAtStation.cs",
+    "Source/Jobs/ThinkNode_RobotRecharge.cs",
+    "Source/UI/RobotTabUtility.cs",
+    "Source/UI/X2_PawnColumnWorker_Activation.cs",
+    "Source/UI/X2_PawnColumnWorker_State.cs",
+]
+SPDX-FileCopyrightText = ["Haplo", "2026 presskopf-mods"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# --- definitions and patches: own ---
+[[annotations]]
+path = [
+    "Defs/HediffDefs/*.xml",
+    "Defs/NeedDefs/*.xml",
+    "Defs/JobDefs/RobotsRework_Jobs.xml",
+    "Defs/WorkGiverDefs/RobotsRework_WorkGivers.xml",
+    "Patches/Compat_AlienRimworld.xml",
+    "Patches/Compat_VEFPlants.xml",
+    "Patches/RobotsRework_WorkSpeedStatPart.xml",
+]
+SPDX-FileCopyrightText = "2026 presskopf-mods"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# --- definitions and patches: from Misc. Robots, changed ---
+[[annotations]]
+path = [
+    "Defs/BodyDefs/*.xml",
+    "Defs/BodyPartDefs/*.xml",
+    "Defs/JobDefs/AIRobot_JobDefs.xml",
+    "Defs/MainButtonDefs/*.xml",
+    "Defs/PawnColumnDefs/*.xml",
+    "Defs/PawnTableDefs/*.xml",
+    "Defs/ThingDefs_Misc/*.xml",
+    "Defs/ThinkTreeDefs/*.xml",
+    "Defs/ThoughtDefs/*.xml",
+    "Defs/TraderKindDefs/*.xml",
+    "Defs/TraitDefs/*.xml",
+    "Defs/WorkGiverDefs/AIRobot_WorkGivers.xml",
+    "Patches/RobotsRework_Traders.xml",
+]
+SPDX-FileCopyrightText = ["Haplo", "2026 presskopf-mods"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# --- definitions and patches: from Misc. Robots++, changed ---
+[[annotations]]
+path = [
+    "Defs/RecipeDefs/*.xml",
+    "Defs/ResearchProjectDefs/*.xml",
+    "Defs/ResearchTabDefs/*.xml",
+    "Defs/ThingDefs_Buildings/RPP_Buildings_Workbench.xml",
+    "Defs/ThingDefs_Items/*.xml",
+    "Defs/WorkGiverDefs/RPP_WorkGiver.xml",
+    "Patches/Compat_AllowTool.xml",
+    "Patches/Compat_DubsRimatomics.xml",
+    "Patches/Compat_Fishing.xml",
+    "Patches/Compat_Quarry.xml",
+]
+SPDX-FileCopyrightText = ["cabmoomoo", "Alaestor", "Hultis", "VeteranXT", "2026 presskopf-mods"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# --- definitions of both, merged and changed ---
+[[annotations]]
+path = [
+    "Defs/PawnKindDefs/*.xml",
+    "Defs/ThingCategoryDefs/*.xml",
+    "Defs/ThingDefs_Buildings/RobotsRework_*.xml",
+    "Defs/ThingDefs_Races/*.xml",
+]
+SPDX-FileCopyrightText = ["Haplo", "cabmoomoo", "Alaestor", "Hultis", "VeteranXT", "2026 presskopf-mods"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# --- English texts ---
+[[annotations]]
+path = "Languages/English/Keyed/RobotsRework_*.xml"
+SPDX-FileCopyrightText = "2026 presskopf-mods"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = [
+    "Languages/English/Keyed/AIRobot.xml",
+    "Languages/English/DefInjected/*/AIRobot*.xml",
+]
+SPDX-FileCopyrightText = "Haplo"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = "Languages/English/DefInjected/*/RPP_*.xml"
+SPDX-FileCopyrightText = ["cabmoomoo", "Alaestor", "Hultis", "VeteranXT", "2026 presskopf-mods"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# --- translations: translator, then the author of the original text ---
+[[annotations]]
+path = [
+    "Languages/ChineseSimplified/DefInjected/*/AIRobot*.xml",
+    "Languages/ChineseSimplified/DefInjected/ThingDef/_Things_Mote.xml",
+    "Languages/ChineseTraditional/DefInjected/*/AIRobot*.xml",
+    "Languages/ChineseTraditional/DefInjected/ThingDef/_Things_Mote.xml",
+]
+SPDX-FileCopyrightText = ["duduluu", "Biscuit", "Haplo"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = [
+    "Languages/ChineseSimplified/DefInjected/*/RPP_*.xml",
+    "Languages/ChineseTraditional/DefInjected/*/RPP_*.xml",
+]
+SPDX-FileCopyrightText = ["追寻丶流星雨", "Alane", "cabmoomoo", "Alaestor", "Hultis", "VeteranXT"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = [
+    "Languages/ChineseSimplified/DefInjected/ResearchProjectDef/RPP_ResearchProjects.xml",
+    "Languages/ChineseTraditional/DefInjected/ResearchProjectDef/RPP_ResearchProjects.xml",
+]
+SPDX-FileCopyrightText = ["追寻丶流星雨", "Alane", "cabmoomoo", "Alaestor", "Hultis", "VeteranXT", "2026 presskopf-mods"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = [
+    "Languages/ChineseSimplified/Keyed/AIRobot.xml",
+    "Languages/ChineseTraditional/Keyed/AIRobot.xml",
+]
+SPDX-FileCopyrightText = ["追寻丶流星雨", "Alane", "duduluu", "Biscuit", "Haplo"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = "Languages/French/**"
+SPDX-FileCopyrightText = ["qux", "Haplo"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = "Languages/German/**"
+SPDX-FileCopyrightText = "Haplo"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = "Languages/PortugueseBrazilian/**"
+SPDX-FileCopyrightText = ["mrinayan", "Haplo"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = "Languages/Russian/**"
+SPDX-FileCopyrightText = ["Well", "AlexDeluxe", "Haplo"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# --- graphics of Misc. Robots ---
+[[annotations]]
+path = [
+    "About/ModIcon.png",
+    "Textures/Things/Building/AIRobot_RechargeStation/*.png",
+    "Textures/Things/Mote/*.png",
+    "Textures/UI/**",
+]
+SPDX-FileCopyrightText = ["mrofa", "Vas"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# --- graphics of Misc. Robots++; robots and stations build on the graphics of Misc. Robots ---
+[[annotations]]
+path = "Textures/Things/AIRobot/RPP/**"
+SPDX-FileCopyrightText = ["cabmoomoo", "Alaestor", "Hultis", "VeteranXT", "mrofa", "Vas"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# the red cross of these was replaced
+[[annotations]]
+path = [
+    "Textures/Things/AIRobot/RPP/ER/II/*.png",
+    "Textures/Things/AIRobot/RPP/ER/III/*.png",
+    "Textures/Things/AIRobot/RPP/ER/IV/*.png",
+    "Textures/Things/AIRobot/RPP/ER/V/*.png",
+]
+SPDX-FileCopyrightText = ["cabmoomoo", "Alaestor", "Hultis", "VeteranXT", "mrofa", "Vas", "2026 presskopf-mods"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = [
+    "Textures/Things/Building/Production/RPP/*.png",
+    "Textures/Things/Item/RPP/*.png",
+]
+SPDX-FileCopyrightText = ["cabmoomoo", "Alaestor", "Hultis", "VeteranXT"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# --- new drawing of the robots of both mods ---
+[[annotations]]
+path = "About/Preview.png"
+SPDX-FileCopyrightText = ["2026 presskopf-mods", "mrofa", "Vas", "cabmoomoo", "Alaestor", "Hultis", "VeteranXT"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"

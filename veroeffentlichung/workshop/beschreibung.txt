@@ -1,0 +1,60 @@
+Seven types of worker robots in five tiers for RimWorld 1.7. Each robot lives in its own recharge station, needs no mechanitor and does the everyday work of your colony. Robots Rework reworks and replaces Misc. Robots by Haplo and Misc. Robots++ by Alaestor, Hultis, VeteranXT and cabmoomoo, and loads saves made with them.
+
+Requires the Biotech DLC and Harmony. RimWorld 1.7 only. Incompatible with Misc. Robots and Misc. Robots++.
+
+ROBOTS
+- Hauler, Cleaner, Builder, Crafter, Kitchen, ER (emergency response) and Omni, which does the work of all the others.
+- Higher tiers have more skill (4 to 20), walk and work faster and carry more.
+- Research them and build them at the robotics workbench, or buy them from traders.
+- They work around the clock and need no food or rest. They cannot be drafted and never do research, art, hunting, warden work, animal handling or childcare.
+
+BATTERY AND DAMAGE
+- A robot recharges and slowly heals at its station, even if the station is outside its allowed area. A battery lasts about a day.
+- With an empty battery it shuts down where it is and keeps its inventory. A colonist carries it back.
+- A colonist with Crafting 5 or more repairs it at the station. It keeps its name, area, work priorities and inventory. From tier II on, every repair uses one matrix of the next lower tier.
+- A robot can still be destroyed. Its station can then build a new one.
+
+THREATS
+- While an active enemy is anywhere on the map, robots stop working and dock in their stations. If an enemy is within 12 cells of its station, a robot waits where it is instead, so place stations well inside your base. Robots with doctor work keep rescuing and treating people. After the threat they come out again when their battery is charged enough.
+- You can switch this off per robot or for all of them. A robot that you activate or give an order works on.
+- Robots run from enemies that come close, except while they carry or treat someone. With the shelter off they fight back in melee instead. While they follow your order they do neither.
+
+CONTROLS
+- The Robots tab shows battery and state and sets work priorities, areas and names.
+- With one robot selected, right-click a target to give it work. You can assign a bill to a single robot. Robots also work on bills for "Any worker", but not on bills for "Any mech" or "Any human".
+
+REPLACING MISC. ROBOTS AND MISC. ROBOTS++
+Back up your save. Remove both mods, put this one in the place of Misc. Robots and load. Robots, stations, names, areas and battery levels stay. Work priorities start at the defaults of each type, because the original mods have none that you can set. There is no way back to them after saving.
+
+ALSO CHANGED IN YOUR GAME
+- Six vanilla traders get extra stock for robots, and a robot trader can visit. Settlements of outlanders and the Empire sometimes offer a station too. Traders pay little for a station (sell price multiplier 30 %).
+- Patients go to bed for treatment when a robot doctor is available. The game's "nobody can do this" warnings stay away when a robot can do the job. Maps stay open while one of your robots is still on them. The electric smelter can recycle matrices.
+- With Ideology, the precept "Mechanoid labor: enhanced" also speeds up robots.
+- With Alien | Rimworld, no mech does that mod's four extractions, not only robots. Colonists still can.
+
+ADDING AND REMOVING
+You can add the mod to a running game. Do not remove it from a running game: robots, stations, workbenches, components, matrices and the mod's research would be lost. Always back up your saves first.
+
+WORKS WITH
+Tested: Allow Tool, Pick Up And Haul - Continued, Dubs Rimatomics, Vanilla Fishing Expanded, Alien | Rimworld. The README lists more mods and says what was tested. Not tested: multiplayer.
+
+STATUS
+This is a free hobby project, provided as is. We offer no voluntary warranty and make no promise of support, updates or compatibility with future versions. Use it at your own risk and back up your saves first. Nothing here limits liability that cannot be excluded or limited by law, for example for intentional misconduct or gross negligence.
+Known problem: when you add or remove a mod with work types of its own, the work priorities of robots can shift, as those of colonists do.
+
+CREDITS AND LICENSE
+Misc. Robots by Haplo, graphics by mrofa and Vas: https://steamcommunity.com/sharedfiles/filedetails/?id=724602224
+Misc. Robots++ by Alaestor, Hultis, VeteranXT and cabmoomoo: https://steamcommunity.com/sharedfiles/filedetails/?id=3253308913
+Translations from the original mods by duduluu, Biscuit, 追寻丶流星雨, Alane (Chinese), Well, AlexDeluxe (Russian), mrinayan (Brazilian Portuguese) and qux (French); new texts are in English only. The original authors have not reviewed this mod and do not endorse it.
+License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), like the originals. Changes: code rewritten, definitions and translations merged and corrected, red cross on the ER robots replaced. The icon is from Misc. Robots, the preview image is new and shows the robots of both mods.
+Using or passing on this mod is also subject to the RimWorld EULA. Ludeon allows mods only free of charge.
+
+Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.
+
+AI USE
+Claude Opus 5.5 and 5.6 (Anthropic) and gpt-6.3-astra (OpenAI) wrote the code, Claude also the texts. The graphics come from the original mods, except the preview image and the white cross on the ER robots, which Claude made with code. The maintainer decides on features and releases, approves the texts and plays the mod in their own colony.
+
+SOURCE CODE AND SUPPORT
+Source code and full README: https://github.com/presskopf-mods/robots-rework
+Bugs, questions and ideas: https://github.com/presskopf-mods/robots-rework/issues
+We do not read comments on the Steam Workshop.

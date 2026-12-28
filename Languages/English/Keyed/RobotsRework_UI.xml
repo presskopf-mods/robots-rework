@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Robots Rework: keys of the Robots tab and the alerts. Old Misc. Robots keys that are reused (rename, recharge,
+     shut down, shut down all, activate all, battery, no power) live in AIRobot.xml. -->
+<LanguageData>
+	<!-- Robots tab -->
+	<RR_Tab_NoRobots>There are no robots on this map.</RR_Tab_NoRobots>
+	<RR_Tab_Station>Station: {0}</RR_Tab_Station>
+	<RR_Tab_ClickToJumpToStation>Click to jump to the recharge station.</RR_Tab_ClickToJumpToStation>
+	<RR_Tab_ActivateRobot>Click to activate this robot and release it from its station.</RR_Tab_ActivateRobot>
+	<RR_Tab_ShelterAll>Shelter all from threats</RR_Tab_ShelterAll>
+	<RR_Tab_ShelterAllTip>Switch "shelter from threats" on or off for every robot on this map. Ticked when all robots shelter; a click then switches it off for all, otherwise on for all.\n\nA robot that shelters docks in its station while enemies are active (Doctor robots keep rescuing and tending) and returns after the all-clear. The same switch is on each robot.</RR_Tab_ShelterAllTip>
+
+	<!-- Alerts -->
+	<RR_Alert_NoStation>Robots without station ({0})</RR_Alert_NoStation>
+	<RR_Alert_NoStationDesc>These robots have no usable recharge station on this map (it was destroyed, uninstalled or is on another map). They keep working until their battery runs out and then shut down.\n\nInstall a recharge station of their type and use "Adopt robot" on it.\n\n{0}</RR_Alert_NoStationDesc>
+	<RR_Alert_StationUnreachable>Robots cannot reach station ({0})</RR_Alert_StationUnreachable>
+	<RR_Alert_StationUnreachableDesc>These robots cannot find a path to their recharge station. They cannot recharge until a way is open (doors, walls, forbidden cells) or the station is moved.\n\n{0}</RR_Alert_StationUnreachableDesc>
+	<RR_Alert_ShutDown>Robots shut down ({0})</RR_Alert_ShutDown>
+	<RR_Alert_ShutDownDesc>These robots ran out of battery and shut down where they stood. A colonist with Hauling work carries them to their recharge station; once charged they start again.\n\n{0}</RR_Alert_ShutDownDesc>
+	<RR_Alert_NeedsRepair>Robots need repair ({0})</RR_Alert_NeedsRepair>
+	<RR_Alert_NeedsRepairDesc>These robots have a missing part or a permanent injury that does not heal by itself. Request a repair at their recharge station: deactivate the robot so it docks (a docked robot is already there), then select the station and use "Repair robot".\n\n{0}</RR_Alert_NeedsRepairDesc>
+</LanguageData>

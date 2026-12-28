@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework. Content derived from Misc. Robots (Haplo) and Misc. Robots++ (cabmoomoo, Alaestor),
+     licensed CC BY-SA 4.0; see CREDITS.md. -->
+
+<Defs>
+
+	<!-- Abstract parents of all recharge stations.
+	     Stations are crafted only through the RPP_Production_* recipes at the robotics workbench. In the old mods the
+	     fabrication bench could make them too, with a recipe the game generates and names Make_<station>. The
+	     <recipeMaker> keeps these recipes for orders and half-made stations in old saves. It has no <recipeUsers>,
+	     so no bench offers them. Work and skill per tier are those of the RPP_Production_* recipes.
+
+	     Draw: drawerType MapMeshOnly. The station swaps between its robot-present and empty graphic by
+	     dirtying the map mesh (Notify_ColorChanged + MapMeshDirty), so no per-frame drawing is needed. -->
+
+	<ThingDef Class="AIRobot.X2_ThingDef_AIRobot_Building_RechargeStation" Name="Base_X2_Building_RechargeStation" ParentName="BuildingBase" Abstract="True">
+		<thingClass>AIRobot.X2_Building_AIRobotRechargeStation</thingClass>
+		<stackLimit>1</stackLimit>
+		<tradeNeverStack>true</tradeNeverStack>
+		<recipeMaker>
+			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+			<workSkill>Crafting</workSkill>
+			<soundWorking>Recipe_Machining</soundWorking>
+			<unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+		</recipeMaker>
+	</ThingDef>
+
+	<ThingDef Class="AIRobot.X2_ThingDef_AIRobot_Building_RechargeStation" ParentName="Base_X2_Building_RechargeStation" Name="Base_X2_AIRobotRechargeStation" Abstract="True">
+		<thingClass>AIRobot.X2_Building_AIRobotRechargeStation</thingClass>
+		<altitudeLayer>Building</altitudeLayer>
+		<passability>Standable</passability>
+		<pathCost>70</pathCost>
+		<castEdgeShadows>True</castEdgeShadows>
+		<useHitPoints>True</useHitPoints>
+		<size>(1,1)</size>
+		<statBases>
+			<Flammability>1.0</Flammability>
+			<HypoxiaResistanceOffset MayRequire="kentington.saveourship2">1</HypoxiaResistanceOffset>
+			<DecompressionResistanceOffset MayRequire="kentington.saveourship2">1</DecompressionResistanceOffset>
+		</statBases>
+		<tickerType>Normal</tickerType>
+		<tradeTags>
+			<li>Robots</li>
+			<li>Exotic</li>
+			<!-- Stations only; "Robots" also covers matrices and components. Not "ExoticMisc": traders draw a few goods of that
+			     tag with equal weight, and 35 stations would push out the game's own exotic goods. -->
+			<li>RobotStations</li>
+		</tradeTags>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>250</basePowerConsumption>
+				<transmitsPower>false</transmitsPower>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<!--******** META (Robots++) ********-->
+
+	<ThingDef Abstract="True" Name="RPP_RechargeStation" ParentName="Base_X2_AIRobotRechargeStation" Class="AIRobot.X2_ThingDef_AIRobot_Building_RechargeStation">
+		<minifiedDef>AIRobot_MinifiedRechargeStation</minifiedDef>
+		<thingCategories><li>RPP_Base_Stations</li></thingCategories>
+		<fillPercent>0.25</fillPercent>
+		<statBases>
+			<MaxHitPoints>50</MaxHitPoints>
+			<Mass>13</Mass>
+			<!-- restored: Robots++ dropped it, so stations sold at full market value -->
+			<SellPriceFactor>0.30</SellPriceFactor>
+		</statBases>
+	</ThingDef>
+
+	<!--******** TIER META ********-->
+	<!-- researchPrerequisites here = the tier matrix research; the concrete station adds its type research. -->
+
+	<ThingDef Abstract="True" Name="RPP_RechargeStation_I" ParentName="RPP_RechargeStation" Class="AIRobot.X2_ThingDef_AIRobot_Building_RechargeStation">
+		<statBases>
+			<Beauty>0</Beauty>
+			<MarketValue>1050</MarketValue>
+			<Flammability>1.0</Flammability>
+		</statBases>
+		<costList>
+			<Steel>20</Steel>
+			<RPP_Matrix_I>1</RPP_Matrix_I>
+		</costList>
+		<recipeMaker><workAmount>6000</workAmount><skillRequirements><Crafting>4</Crafting></skillRequirements></recipeMaker>
+		<robotRepairCosts>
+			<Steel>10</Steel>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</robotRepairCosts>
+		<researchPrerequisites>
+			<li>RPP_Research_Matrix_I</li>
+		</researchPrerequisites>
+		<rechargeEfficiency>0.8</rechargeEfficiency>
+	</ThingDef>
+
+	<ThingDef Abstract="True" Name="RPP_RechargeStation_II" ParentName="RPP_RechargeStation" Class="AIRobot.X2_ThingDef_AIRobot_Building_RechargeStation">
+		<statBases>
+			<Beauty>1</Beauty>
+			<MarketValue>1900</MarketValue>
+			<Flammability>0.8</Flammability>
+		</statBases>
+		<costList>
+			<Steel>75</Steel>
+			<RPP_Matrix_II>1</RPP_Matrix_II>
+		</costList>
+		<recipeMaker><workAmount>8000</workAmount><skillRequirements><Crafting>8</Crafting></skillRequirements></recipeMaker>
+		<robotRepairCosts>
+			<Steel>35</Steel>
+			<RPP_Matrix_I>1</RPP_Matrix_I>
+		</robotRepairCosts>
+		<researchPrerequisites>
+			<li>RPP_Research_Matrix_II</li>
+		</researchPrerequisites>
+		<rechargeEfficiency>1.2</rechargeEfficiency>
+	</ThingDef>
+
+	<ThingDef Abstract="True" Name="RPP_RechargeStation_III" ParentName="RPP_RechargeStation" Class="AIRobot.X2_ThingDef_AIRobot_Building_RechargeStation">
+		<statBases>
+			<Beauty>2</Beauty>
+			<MarketValue>5000</MarketValue>
+			<Flammability>0.5</Flammability>
+		</statBases>
+		<costList>
+			<Plasteel>25</Plasteel>
+			<RPP_Matrix_III>1</RPP_Matrix_III>
+		</costList>
+		<recipeMaker><workAmount>10000</workAmount><skillRequirements><Crafting>13</Crafting></skillRequirements></recipeMaker>
+		<robotRepairCosts>
+			<Plasteel>5</Plasteel>
+			<RPP_Matrix_II>1</RPP_Matrix_II>
+		</robotRepairCosts>
+		<researchPrerequisites>
+			<li>RPP_Research_Matrix_III</li>
+		</researchPrerequisites>
+		<rechargeEfficiency>1.6</rechargeEfficiency>
+	</ThingDef>
+
+	<ThingDef Abstract="True" Name="RPP_RechargeStation_IV" ParentName="RPP_RechargeStation" Class="AIRobot.X2_ThingDef_AIRobot_Building_RechargeStation">
+		<statBases>
+			<Beauty>5</Beauty>
+			<MarketValue>11250</MarketValue>
+			<Flammability>0.2</Flammability>
+		</statBases>
+		<costList>
+			<Plasteel>40</Plasteel>
+			<RPP_Matrix_IV>1</RPP_Matrix_IV>
+		</costList>
+		<recipeMaker><workAmount>12000</workAmount><skillRequirements><Crafting>16</Crafting></skillRequirements></recipeMaker>
+		<robotRepairCosts>
+			<Plasteel>15</Plasteel>
+			<RPP_Matrix_III>1</RPP_Matrix_III>
+		</robotRepairCosts>
+		<researchPrerequisites>
+			<li>RPP_Research_Matrix_IV</li>
+		</researchPrerequisites>
+		<rechargeEfficiency>2.0</rechargeEfficiency>
+	</ThingDef>
+
+	<ThingDef Abstract="True" Name="RPP_RechargeStation_V" ParentName="RPP_RechargeStation" Class="AIRobot.X2_ThingDef_AIRobot_Building_RechargeStation">
+		<statBases>
+			<Beauty>20</Beauty>
+			<MarketValue>26250</MarketValue>
+			<Flammability>0.0</Flammability>
+		</statBases>
+		<costList>
+			<Plasteel>75</Plasteel>
+			<RPP_Matrix_V>1</RPP_Matrix_V>
+		</costList>
+		<recipeMaker><workAmount>14000</workAmount><skillRequirements><Crafting>20</Crafting></skillRequirements></recipeMaker>
+		<robotRepairCosts>
+			<Plasteel>35</Plasteel>
+			<RPP_Matrix_IV>1</RPP_Matrix_IV>
+		</robotRepairCosts>
+		<researchPrerequisites>
+			<li>RPP_Research_Matrix_V</li>
+		</researchPrerequisites>
+		<rechargeEfficiency>4.0</rechargeEfficiency>
+	</ThingDef>
+
+</Defs>

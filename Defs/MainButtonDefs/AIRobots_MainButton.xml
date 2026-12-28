@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework. Derived from Misc. Robots (Haplo), CC BY-SA 4.0; see CREDITS.md. -->
+<Defs>
+
+	<!-- The Robots tab. defName kept (translations are keyed AIRobots.label / AIRobots.description). -->
+	<MainButtonDef>
+		<defName>AIRobots</defName>
+		<label>Robots</label>
+		<description>Configure the colony's robots.</description>
+		<tabWindowClass>AIRobot.X2_MainTabWindow_Robots</tabWindowClass>
+		<order>42</order>
+		<closesWorldView>true</closesWorldView>
+	</MainButtonDef>
+
+</Defs>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Robots Rework: keys of the core (robot, station, battery, repair). Old Misc. Robots keys live in AIRobot.xml. -->
+<LanguageData>
+	<!-- Robot state (inspect string, battery tooltip, Robots tab) -->
+	<RR_State>State: {0}</RR_State>
+	<RR_State_Working>working</RR_State_Working>
+	<RR_State_Charging>charging</RR_State_Charging>
+	<RR_State_Standby>standby</RR_State_Standby>
+	<RR_State_ShutDown>shut down</RR_State_ShutDown>
+	<RR_State_Downed>downed</RR_State_Downed>
+	<RR_State_Docked>docked</RR_State_Docked>
+	<RR_State_NoStation>no station</RR_State_NoStation>
+	<RR_State_Sheltering>sheltering</RR_State_Sheltering>
+	<RR_State_Dead>destroyed</RR_State_Dead>
+	<RR_StationUnreachable>Cannot reach its recharge station.</RR_StationUnreachable>
+	<RR_StationOutsideArea>The recharge station is outside the robot's allowed area (charging still works).</RR_StationOutsideArea>
+	<RR_RobotShutDownMessage>{0} ran out of battery and shut down. Carry it to its recharge station.</RR_RobotShutDownMessage>
+
+	<!-- Robot gizmos -->
+	<RR_Label_RechargeNow>Recharge</RR_Label_RechargeNow>
+	<RR_RechargeNow>Send the robot to its recharge station now. It goes back to work once the battery is full.</RR_RechargeNow>
+	<RR_Label_FindStation>Find station</RR_Label_FindStation>
+	<RR_FindStation>Shows and selects the robot's recharge station.</RR_FindStation>
+	<RR_NoStationAssigned>This robot has no recharge station.</RR_NoStationAssigned>
+	<RR_NoStation>The robot's recharge station is not on this map.</RR_NoStation>
+	<RR_StationNotInstalled>The recharge station is not installed.</RR_StationNotInstalled>
+	<RR_RobotShutDown>The robot is shut down.</RR_RobotShutDown>
+	<RR_RobotDowned>The robot is downed.</RR_RobotDowned>
+
+	<!-- Shelter from threats -->
+	<RR_Label_ShelterFromThreats>Shelter from threats</RR_Label_ShelterFromThreats>
+	<RR_ShelterFromThreats>While enemies are active on the map, the robot stops working and docks in its recharge station. Robots with Doctor work keep rescuing and tending instead and otherwise wait on their pad. The robot also flees from enemies that come close. It goes back to work after the all-clear.
+
+Activating the robot or giving it an order during a threat lets it work until the all-clear.</RR_ShelterFromThreats>
+	<RR_ShelterExemptInspect>Not sheltering from the current threat (activated or ordered by you).</RR_ShelterExemptInspect>
+	<RR_ShelterOffInspect>Does not shelter from threats.</RR_ShelterOffInspect>
+
+	<!-- Station -->
+	<RR_RobotIsActive>The robot is active. Deactivate it first.</RR_RobotIsActive>
+	<RR_NoRobotKind>This station has no valid robot type.</RR_NoRobotKind>
+	<RR_RobotNotActivated>Robot not activated yet.</RR_RobotNotActivated>
+	<RR_NoRobotLinked>No robot assigned.</RR_NoRobotLinked>
+	<RR_RobotDocked>{0} is docked in its station.</RR_RobotDocked>
+	<RR_RobotNotFound>{0} is not on any map.</RR_RobotNotFound>
+	<RR_RobotEvacuated>{0} left its destroyed recharge station.</RR_RobotEvacuated>
+	<RR_RobotLost>{0} could not leave its destroyed recharge station and is lost.</RR_RobotLost>
+	<RR_ConfirmNewRobotWhileHomeless>Robots of this type without a station on this map: {0}. Use "Adopt robot" to give one a home.\n\nBuild a new robot anyway?</RR_ConfirmNewRobotWhileHomeless>
+	<RR_Label_AdoptRobot>Adopt robot</RR_Label_AdoptRobot>
+	<RR_AdoptRobot>Take over a robot of this type that has no station. It will recharge here from then on.</RR_AdoptRobot>
+	<RR_NoHomelessRobots>No robot of this type without a station on this map.</RR_NoHomelessRobots>
+	<RR_RobotAdopted>{1} is now the recharge station of {0}.</RR_RobotAdopted>
+	<RR_StationSheltering>{0} is sheltering here from a threat. It leaves after the all-clear.</RR_StationSheltering>
+	<RR_ActivateDuringThreat>{0} is sheltering from a threat. Activating it now lets it work during the threat; it will not shelter again until the all-clear.</RR_ActivateDuringThreat>
+
+	<!-- Repair and rebuild -->
+	<RR_Label_RebuildRobot>Rebuild robot</RR_Label_RebuildRobot>
+	<RR_RebuildRobot_hint>The robot was destroyed. Rebuilding it will cost:</RR_RebuildRobot_hint>
+	<RR_Label_CancelRepair>Cancel repair</RR_Label_CancelRepair>
+	<RR_RepairStatus>Repair: {0}</RR_RepairStatus>
+	<RR_RebuildStatus>Rebuild: {0}</RR_RebuildStatus>
+	<RR_RepairWork>work {0}</RR_RepairWork>
+	<RR_RepairFree>no materials</RR_RepairFree>
+	<RR_RepairNotNeeded>The robot is not damaged.</RR_RepairNotNeeded>
+	<RR_Repairers>Crafting {0}+: {1}</RR_Repairers>
+	<RR_NoRepairers>No colonist with Crafting {0} or more.</RR_NoRepairers>
+	<RR_RobotRepaired>{0} has been repaired.</RR_RobotRepaired>
+	<RR_RobotRebuilt>{0} has been rebuilt.</RR_RobotRebuilt>
+</LanguageData>

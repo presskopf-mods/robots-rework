@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework compat: VE Plants (Vanilla Expanded Framework, workshop 2023507013). The weed-removal and flower
+     extraction work givers VEF_RemoveWeeds and VEF_ExtractFlower are PlantCutting work with canBeDoneByMechs false; Kitchen
+     and Omni robots have PlantCutting enabled, so they may do them: they act only on the plants the player marked. One
+     allowlist extension for the ten robots (a second RobotWorkGiverAllowlist on Omni is legal: the policy scans every
+     extension). Gated on BOTH work givers existing, so the allowlist never names an unknown def. Inert without the mod. -->
+<Patch>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/WorkGiverDef[defName="VEF_RemoveWeeds"]</xpath>
+		<match Class="PatchOperationConditional">
+			<xpath>Defs/WorkGiverDef[defName="VEF_ExtractFlower"]</xpath>
+			<match Class="PatchOperationAddModExtension">
+				<xpath>Defs/ThingDef[
+					defName="RPP_Bot_Kitchen_I" or
+					defName="RPP_Bot_Kitchen_II" or
+					defName="RPP_Bot_Kitchen_III" or
+					defName="RPP_Bot_Kitchen_IV" or
+					defName="RPP_Bot_Kitchen_V" or
+					defName="RPP_Bot_Omni_I" or
+					defName="RPP_Bot_Omni_II" or
+					defName="RPP_Bot_Omni_III" or
+					defName="RPP_Bot_Omni_IV" or
+					defName="RPP_Bot_Omni_V"
+				]</xpath>
+				<value>
+					<li Class="AIRobot.RobotWorkGiverAllowlist">
+						<allow>
+							<li>VEF_RemoveWeeds</li>
+							<li>VEF_ExtractFlower</li>
+						</allow>
+					</li>
+				</value>
+			</match>
+		</match>
+	</Operation>
+
+</Patch>

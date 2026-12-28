@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework: the new work givers. The repair work giver kept from Misc. Robots (DoBillAIRobotRepairAtStation)
+     is in AIRobot_WorkGivers.xml. All three are for colonists only (the giver classes also refuse robots in code). -->
+<Defs>
+
+	<!-- Carry a shut-down robot to its recharge station. -->
+	<WorkGiverDef>
+		<defName>AIRobot_RecoverShutDownRobot</defName>
+		<label>recover shut-down robots</label>
+		<giverClass>AIRobot.WorkGiver_RecoverShutDownRobot</giverClass>
+		<workType>Hauling</workType>
+		<priorityInType>135</priorityInType>
+		<verb>recover</verb>
+		<gerund>recovering</gerund>
+		<requiredCapacities>
+			<li>Manipulation</li>
+		</requiredCapacities>
+		<canBeDoneByMechs>false</canBeDoneByMechs>
+		<canBeDoneWhileDrafted>false</canBeDoneWhileDrafted>
+	</WorkGiverDef>
+
+	<!-- Bring the ingredients of an open robot repair or rebuild to the station (Crafting skill 5 or more). -->
+	<WorkGiverDef>
+		<defName>AIRobot_DeliverRepair</defName>
+		<label>deliver robot repair materials</label>
+		<giverClass>AIRobot.WorkGiver_DeliverRepair</giverClass>
+		<workType>Crafting</workType>
+		<priorityInType>102</priorityInType>
+		<verb>deliver to</verb>
+		<gerund>delivering to</gerund>
+		<requiredCapacities>
+			<li>Manipulation</li>
+		</requiredCapacities>
+		<nonColonistsCanDo>false</nonColonistsCanDo>
+		<canBeDoneByMechs>false</canBeDoneByMechs>
+	</WorkGiverDef>
+
+</Defs>

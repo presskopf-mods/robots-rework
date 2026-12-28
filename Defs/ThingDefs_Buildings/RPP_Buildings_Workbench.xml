@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework. Derived from Misc. Robots++ (cabmoomoo, Alaestor), CC BY-SA 4.0; see CREDITS.md. -->
+<Defs>
+
+	<ThingDef ParentName="BenchBase">
+		<defName>Table_RPP_RoboticsBench</defName>
+		<label>robotics workbench</label>
+		<description>A workbench tooled for the production of robotic units.</description>
+		<thingClass>Building_WorkTable</thingClass>
+		<designationCategory>Production</designationCategory>
+		<researchPrerequisites><li>RPP_Research_Fundamentals</li></researchPrerequisites>
+		<constructEffect>ConstructMetal</constructEffect>
+		<costList>
+			<Steel>150</Steel>
+			<Plasteel>30</Plasteel>
+			<ComponentIndustrial>10</ComponentIndustrial>
+		</costList>
+		<statBases>
+			<WorkToBuild>3000</WorkToBuild>
+			<MaxHitPoints>300</MaxHitPoints>
+			<Flammability>1.0</Flammability>
+			<Cleanliness>-1</Cleanliness>
+		</statBases>
+		<size>(3,1)</size>
+		<fillPercent>0.5</fillPercent>
+		<pathCost>60</pathCost>
+		<passability>PassThroughOnly</passability>
+		<surfaceType>Item</surfaceType>
+		<hasInteractionCell>true</hasInteractionCell>
+		<interactionCellOffset>(0,0,-1)</interactionCellOffset>
+		<inspectorTabs><li>ITab_Bills</li></inspectorTabs>
+		<building>
+			<spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+		</building>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>100</basePowerConsumption>
+			</li>
+			<li Class="CompProperties_Flickable" />
+			<li Class="CompProperties_Breakdownable" />
+			<li Class="CompProperties_AffectedByFacilities">
+				<linkableFacilities><li>ToolCabinet</li></linkableFacilities>
+			</li>
+		</comps>
+		<placeWorkers><li>PlaceWorker_ShowFacilitiesConnections</li></placeWorkers>
+		<graphicData>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<texPath>Things/Building/Production/RPP/RPP_TableRobotics</texPath>
+			<drawSize>(3.5,1.5)</drawSize>
+			<damageData>
+				<cornerTL>Damage/Corner</cornerTL>
+				<cornerTR>Damage/Corner</cornerTR>
+				<cornerBL>Damage/Corner</cornerBL>
+				<cornerBR>Damage/Corner</cornerBR>
+			</damageData>
+		</graphicData>
+	</ThingDef>
+
+</Defs>

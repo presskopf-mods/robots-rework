@@ -1,0 +1,1163 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework. Content derived from Misc. Robots (Haplo) and Misc. Robots++ (cabmoomoo, Alaestor),
+     licensed CC BY-SA 4.0; see CREDITS.md. -->
+
+<Defs>
+
+	<!-- ============================ Robots ============================
+	     35 robots = 7 types x 5 tiers. Work types: race.mechEnabledWorkTypes + race.mechWorkTypePriorities
+	     are the single source; robotWorkTypes/robotSkills stay as data for the save migration.
+	     Research is deliberately not a robot work type (the old mods listed it at priority 0 = never done);
+	     leaving it out also keeps the vanilla copy/paste-priorities leak away.
+	     The Hauler/Cleaner tiers use the AIRobot_ names, all others RPP_Bot_<Type>_<Tier>. -->
+
+	<!-- Hauling Bot -->
+
+	<ThingDef ParentName="RPP_Bot_I" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>AIRobot_Hauler</defName>
+		<label>Hauling Bot</label>
+		<description>A Simple hauling robot.</description>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Hauling</li>
+				<li>BasicWorker</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Hauling>1</Hauling>
+				<BasicWorker>2</BasicWorker>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Hauling</workTypeDef><priority>1</priority></li>
+		</robotWorkTypes>
+		<modExtensions>
+			<li Class="AIRobot.RobotWorkGiverAllowlist">
+				<allow>
+					<li>FillFermentingBarrel</li>
+					<li>TakeBeerOutOfFermentingBarrel</li>
+				</allow>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_II" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>AIRobot_Hauler_II</defName>
+		<label>Hauling Bot</label>
+		<description>A Basic hauling robot.</description>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Hauling</li>
+				<li>BasicWorker</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Hauling>1</Hauling>
+				<BasicWorker>2</BasicWorker>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>BasicWorker</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Hauling</workTypeDef><priority>1</priority></li>
+		</robotWorkTypes>
+		<modExtensions>
+			<li Class="AIRobot.RobotWorkGiverAllowlist">
+				<allow>
+					<li>FillFermentingBarrel</li>
+					<li>TakeBeerOutOfFermentingBarrel</li>
+				</allow>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_III" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>AIRobot_Hauler_III</defName>
+		<label>Hauling Bot</label>
+		<description>An Intermediate hauling robot.</description>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Hauling</li>
+				<li>BasicWorker</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Hauling>1</Hauling>
+				<BasicWorker>2</BasicWorker>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>BasicWorker</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Hauling</workTypeDef><priority>1</priority></li>
+		</robotWorkTypes>
+		<modExtensions>
+			<li Class="AIRobot.RobotWorkGiverAllowlist">
+				<allow>
+					<li>FillFermentingBarrel</li>
+					<li>TakeBeerOutOfFermentingBarrel</li>
+				</allow>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_IV" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>AIRobot_Hauler_IV</defName>
+		<label>Hauling Bot</label>
+		<description>An Advanced hauling robot.</description>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Hauling</li>
+				<li>BasicWorker</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Hauling>1</Hauling>
+				<BasicWorker>2</BasicWorker>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>BasicWorker</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Hauling</workTypeDef><priority>1</priority></li>
+		</robotWorkTypes>
+		<modExtensions>
+			<li Class="AIRobot.RobotWorkGiverAllowlist">
+				<allow>
+					<li>FillFermentingBarrel</li>
+					<li>TakeBeerOutOfFermentingBarrel</li>
+				</allow>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_V" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>AIRobot_Hauler_V</defName>
+		<label>Hauling Bot</label>
+		<description>An Anti-Logic hauling robot.</description>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Hauling</li>
+				<li>BasicWorker</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Hauling>1</Hauling>
+				<BasicWorker>2</BasicWorker>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>BasicWorker</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Hauling</workTypeDef><priority>1</priority></li>
+		</robotWorkTypes>
+		<modExtensions>
+			<li Class="AIRobot.RobotWorkGiverAllowlist">
+				<allow>
+					<li>FillFermentingBarrel</li>
+					<li>TakeBeerOutOfFermentingBarrel</li>
+				</allow>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<!-- Cleaning Bot -->
+
+	<ThingDef ParentName="RPP_Bot_I" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>AIRobot_Cleaner</defName>
+		<label>Cleaning Bot</label>
+		<description>A Simple cleaning robot.</description>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Cleaning</li>
+				<li>BasicWorker</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Cleaning>1</Cleaning>
+				<BasicWorker>2</BasicWorker>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>BasicWorker</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Cleaning</workTypeDef><priority>1</priority></li>
+		</robotWorkTypes>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_II" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>AIRobot_Cleaner_II</defName>
+		<label>Cleaning Bot</label>
+		<description>A Basic cleaning robot.</description>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Cleaning</li>
+				<li>BasicWorker</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Cleaning>1</Cleaning>
+				<BasicWorker>2</BasicWorker>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>BasicWorker</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Cleaning</workTypeDef><priority>1</priority></li>
+		</robotWorkTypes>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_III" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>AIRobot_Cleaner_III</defName>
+		<label>Cleaning Bot</label>
+		<description>An Intermediate cleaning robot.</description>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Cleaning</li>
+				<li>BasicWorker</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Cleaning>1</Cleaning>
+				<BasicWorker>2</BasicWorker>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>BasicWorker</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Cleaning</workTypeDef><priority>1</priority></li>
+		</robotWorkTypes>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_IV" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>AIRobot_Cleaner_IV</defName>
+		<label>Cleaning Bot</label>
+		<description>An Advanced cleaning robot.</description>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Cleaning</li>
+				<li>BasicWorker</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Cleaning>1</Cleaning>
+				<BasicWorker>2</BasicWorker>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>BasicWorker</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Cleaning</workTypeDef><priority>1</priority></li>
+		</robotWorkTypes>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_V" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>AIRobot_Cleaner_V</defName>
+		<label>Cleaning Bot</label>
+		<description>An Anti-Logic cleaning robot.</description>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Cleaning</li>
+				<li>BasicWorker</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Cleaning>1</Cleaning>
+				<BasicWorker>2</BasicWorker>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>BasicWorker</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Cleaning</workTypeDef><priority>1</priority></li>
+		</robotWorkTypes>
+	</ThingDef>
+
+	<!-- Builder Bot -->
+
+	<ThingDef ParentName="RPP_Bot_I" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_Builder_I</defName>
+		<label>Builder Bot</label>
+		<description>A Tier 1 (workskill 4) unit capable of constructing, deconstructing, repairing, and mining.</description>
+		<statBases>
+			<ConstructSuccessChance>1.25</ConstructSuccessChance>
+			<MiningYield>1</MiningYield>
+		</statBases>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Construction</li>
+				<li>Mining</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Construction>1</Construction>
+				<Mining>3</Mining>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Construction</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>Mining</workTypeDef><priority>3</priority></li>
+		</robotWorkTypes>
+		<modExtensions>
+			<li Class="AIRobot.RobotWorkGiverAllowlist">
+				<allow>
+					<li>Drill</li>
+				</allow>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_II" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_Builder_II</defName>
+		<label>Builder Bot</label>
+		<description>A Tier 2 (workskill 8) unit capable of constructing, deconstructing, repairing, and mining.</description>
+		<statBases>
+			<ConstructSuccessChance>1.25</ConstructSuccessChance>
+			<MiningYield>1.2</MiningYield>
+		</statBases>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Construction</li>
+				<li>Mining</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Construction>1</Construction>
+				<Mining>3</Mining>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Construction</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>Mining</workTypeDef><priority>3</priority></li>
+		</robotWorkTypes>
+		<modExtensions>
+			<li Class="AIRobot.RobotWorkGiverAllowlist">
+				<allow>
+					<li>Drill</li>
+				</allow>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_III" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_Builder_III</defName>
+		<label>Builder Bot</label>
+		<description>A Tier 3 (workskill 13) unit capable of constructing, deconstructing, repairing, and mining.</description>
+		<statBases>
+			<ConstructSuccessChance>1.5</ConstructSuccessChance>
+			<MiningYield>1.4</MiningYield>
+		</statBases>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Construction</li>
+				<li>Mining</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Construction>1</Construction>
+				<Mining>3</Mining>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Construction</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>Mining</workTypeDef><priority>3</priority></li>
+		</robotWorkTypes>
+		<modExtensions>
+			<li Class="AIRobot.RobotWorkGiverAllowlist">
+				<allow>
+					<li>Drill</li>
+				</allow>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_IV" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_Builder_IV</defName>
+		<label>Builder Bot</label>
+		<description>A Tier 4 (workskill 16) unit capable of constructing, deconstructing, repairing, and mining.</description>
+		<statBases>
+			<ConstructSuccessChance>1.75</ConstructSuccessChance>
+			<MiningYield>1.6</MiningYield>
+		</statBases>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Construction</li>
+				<li>Mining</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Construction>1</Construction>
+				<Mining>3</Mining>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Construction</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>Mining</workTypeDef><priority>3</priority></li>
+		</robotWorkTypes>
+		<modExtensions>
+			<li Class="AIRobot.RobotWorkGiverAllowlist">
+				<allow>
+					<li>Drill</li>
+				</allow>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_V" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_Builder_V</defName>
+		<label>Builder Bot</label>
+		<description>A Tier 5 (workskill 20) unit capable of constructing, deconstructing, repairing, and mining.</description>
+		<statBases>
+			<ConstructSuccessChance>2</ConstructSuccessChance>
+			<MiningYield>1.8</MiningYield>
+		</statBases>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Construction</li>
+				<li>Mining</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Construction>1</Construction>
+				<Mining>3</Mining>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Construction</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>Mining</workTypeDef><priority>3</priority></li>
+		</robotWorkTypes>
+		<modExtensions>
+			<li Class="AIRobot.RobotWorkGiverAllowlist">
+				<allow>
+					<li>Drill</li>
+				</allow>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<!-- Crafter Bot -->
+
+	<ThingDef ParentName="RPP_Bot_I" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_Crafter_I</defName>
+		<label>Crafter Bot</label>
+		<description>A Tier 1 (workskill 4) unit capable of smithing, tailoring, and crafting.</description>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Smithing</li>
+				<li>Tailoring</li>
+				<li>Crafting</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Smithing>1</Smithing>
+				<Tailoring>3</Tailoring>
+				<Crafting>2</Crafting>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Smithing</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>Tailoring</workTypeDef><priority>3</priority></li>
+			<li><workTypeDef>Crafting</workTypeDef><priority>2</priority></li>
+		</robotWorkTypes>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_II" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_Crafter_II</defName>
+		<label>Crafter Bot</label>
+		<description>A Tier 2 (workskill 8) unit capable of smithing, tailoring, and crafting.</description>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Smithing</li>
+				<li>Tailoring</li>
+				<li>Crafting</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Smithing>1</Smithing>
+				<Tailoring>3</Tailoring>
+				<Crafting>2</Crafting>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Smithing</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>Tailoring</workTypeDef><priority>3</priority></li>
+			<li><workTypeDef>Crafting</workTypeDef><priority>2</priority></li>
+		</robotWorkTypes>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_III" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_Crafter_III</defName>
+		<label>Crafter Bot</label>
+		<description>A Tier 3 (workskill 13) unit capable of smithing, tailoring, and crafting.</description>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Smithing</li>
+				<li>Tailoring</li>
+				<li>Crafting</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Smithing>1</Smithing>
+				<Tailoring>3</Tailoring>
+				<Crafting>2</Crafting>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Smithing</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>Tailoring</workTypeDef><priority>3</priority></li>
+			<li><workTypeDef>Crafting</workTypeDef><priority>2</priority></li>
+		</robotWorkTypes>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_IV" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_Crafter_IV</defName>
+		<label>Crafter Bot</label>
+		<description>A Tier 4 (workskill 16) unit capable of smithing, tailoring, and crafting.</description>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Smithing</li>
+				<li>Tailoring</li>
+				<li>Crafting</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Smithing>1</Smithing>
+				<Tailoring>3</Tailoring>
+				<Crafting>2</Crafting>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Smithing</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>Tailoring</workTypeDef><priority>3</priority></li>
+			<li><workTypeDef>Crafting</workTypeDef><priority>2</priority></li>
+		</robotWorkTypes>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_V" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_Crafter_V</defName>
+		<label>Crafter Bot</label>
+		<description>A Tier 5 (workskill 20) unit capable of smithing, tailoring, and crafting.</description>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Smithing</li>
+				<li>Tailoring</li>
+				<li>Crafting</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Smithing>1</Smithing>
+				<Tailoring>3</Tailoring>
+				<Crafting>2</Crafting>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Smithing</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>Tailoring</workTypeDef><priority>3</priority></li>
+			<li><workTypeDef>Crafting</workTypeDef><priority>2</priority></li>
+		</robotWorkTypes>
+	</ThingDef>
+
+	<!-- ER Bot -->
+
+	<ThingDef ParentName="RPP_Bot_I" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_ER_I</defName>
+		<label>ER Bot</label>
+		<description>A Tier 1 (workskill 4) Emergency Response unit capable of treating patients and fighting fires.</description>
+		<statBases>
+			<MedicalSurgerySuccessChance>1</MedicalSurgerySuccessChance>
+		</statBases>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Doctor</li>
+				<li>Firefighter</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Doctor>1</Doctor>
+				<Firefighter>2</Firefighter>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Doctor</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>Firefighter</workTypeDef><priority>2</priority></li>
+		</robotWorkTypes>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_II" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_ER_II</defName>
+		<label>ER Bot</label>
+		<description>A Tier 2 (workskill 8) Emergency Response unit capable of treating patients and fighting fires.</description>
+		<statBases>
+			<MedicalSurgerySuccessChance>1.25</MedicalSurgerySuccessChance>
+		</statBases>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Doctor</li>
+				<li>Firefighter</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Doctor>1</Doctor>
+				<Firefighter>2</Firefighter>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Doctor</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>Firefighter</workTypeDef><priority>2</priority></li>
+		</robotWorkTypes>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_III" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_ER_III</defName>
+		<label>ER Bot</label>
+		<description>A Tier 3 (workskill 13) Emergency Response unit capable of treating patients and fighting fires.</description>
+		<statBases>
+			<MedicalSurgerySuccessChance>1.5</MedicalSurgerySuccessChance>
+		</statBases>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Doctor</li>
+				<li>Firefighter</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Doctor>1</Doctor>
+				<Firefighter>2</Firefighter>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Doctor</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>Firefighter</workTypeDef><priority>2</priority></li>
+		</robotWorkTypes>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_IV" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_ER_IV</defName>
+		<label>ER Bot</label>
+		<description>A Tier 4 (workskill 16) Emergency Response unit capable of treating patients and fighting fires.</description>
+		<statBases>
+			<MedicalSurgerySuccessChance>1.75</MedicalSurgerySuccessChance>
+		</statBases>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Doctor</li>
+				<li>Firefighter</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Doctor>1</Doctor>
+				<Firefighter>2</Firefighter>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Doctor</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>Firefighter</workTypeDef><priority>2</priority></li>
+		</robotWorkTypes>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_V" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_ER_V</defName>
+		<label>ER Bot</label>
+		<description>A Tier 5 (workskill 20) Emergency Response unit capable of treating patients and fighting fires.</description>
+		<statBases>
+			<MedicalSurgerySuccessChance>2</MedicalSurgerySuccessChance>
+		</statBases>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Doctor</li>
+				<li>Firefighter</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Doctor>1</Doctor>
+				<Firefighter>2</Firefighter>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Doctor</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>Firefighter</workTypeDef><priority>2</priority></li>
+		</robotWorkTypes>
+	</ThingDef>
+
+	<!-- Kitchen Bot -->
+
+	<ThingDef ParentName="RPP_Bot_I" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_Kitchen_I</defName>
+		<label>Kitchen Bot</label>
+		<description>A Tier 1 (workskill 4) unit capable of cooking, and tending to plants.</description>
+		<statBases>
+			<PlantHarvestYield>1</PlantHarvestYield>
+			<DrugHarvestYield>1</DrugHarvestYield>
+		</statBases>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Cooking</li>
+				<li>PlantCutting</li>
+				<li>Growing</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Cooking>1</Cooking>
+				<PlantCutting>3</PlantCutting>
+				<Growing>2</Growing>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Cooking</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>PlantCutting</workTypeDef><priority>3</priority></li>
+			<li><workTypeDef>Growing</workTypeDef><priority>2</priority></li>
+		</robotWorkTypes>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_II" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_Kitchen_II</defName>
+		<label>Kitchen Bot</label>
+		<description>A Tier 2 (workskill 8) unit capable of cooking, and tending to plants.</description>
+		<statBases>
+			<PlantHarvestYield>1.25</PlantHarvestYield>
+			<DrugHarvestYield>1.25</DrugHarvestYield>
+		</statBases>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Cooking</li>
+				<li>PlantCutting</li>
+				<li>Growing</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Cooking>1</Cooking>
+				<PlantCutting>3</PlantCutting>
+				<Growing>2</Growing>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Cooking</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>PlantCutting</workTypeDef><priority>3</priority></li>
+			<li><workTypeDef>Growing</workTypeDef><priority>2</priority></li>
+		</robotWorkTypes>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_III" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_Kitchen_III</defName>
+		<label>Kitchen Bot</label>
+		<description>A Tier 3 (workskill 13) unit capable of cooking, and tending to plants.</description>
+		<statBases>
+			<PlantHarvestYield>1.5</PlantHarvestYield>
+			<DrugHarvestYield>1.5</DrugHarvestYield>
+		</statBases>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Cooking</li>
+				<li>PlantCutting</li>
+				<li>Growing</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Cooking>1</Cooking>
+				<PlantCutting>3</PlantCutting>
+				<Growing>2</Growing>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Cooking</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>PlantCutting</workTypeDef><priority>3</priority></li>
+			<li><workTypeDef>Growing</workTypeDef><priority>2</priority></li>
+		</robotWorkTypes>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_IV" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_Kitchen_IV</defName>
+		<label>Kitchen Bot</label>
+		<description>A Tier 4 (workskill 16) unit capable of cooking, and tending to plants.</description>
+		<statBases>
+			<PlantHarvestYield>1.6</PlantHarvestYield>
+			<DrugHarvestYield>1.6</DrugHarvestYield>
+		</statBases>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Cooking</li>
+				<li>PlantCutting</li>
+				<li>Growing</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Cooking>1</Cooking>
+				<PlantCutting>3</PlantCutting>
+				<Growing>2</Growing>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Cooking</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>PlantCutting</workTypeDef><priority>3</priority></li>
+			<li><workTypeDef>Growing</workTypeDef><priority>2</priority></li>
+		</robotWorkTypes>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_V" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_Kitchen_V</defName>
+		<label>Kitchen Bot</label>
+		<description>A Tier 5 (workskill 20) unit capable of cooking, and tending to plants.</description>
+		<statBases>
+			<PlantHarvestYield>1.75</PlantHarvestYield>
+			<DrugHarvestYield>1.75</DrugHarvestYield>
+		</statBases>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Cooking</li>
+				<li>PlantCutting</li>
+				<li>Growing</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Cooking>1</Cooking>
+				<PlantCutting>3</PlantCutting>
+				<Growing>2</Growing>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Cooking</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>PlantCutting</workTypeDef><priority>3</priority></li>
+			<li><workTypeDef>Growing</workTypeDef><priority>2</priority></li>
+		</robotWorkTypes>
+	</ThingDef>
+
+	<!-- OmniBot -->
+
+	<ThingDef ParentName="RPP_Bot_I" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_Omni_I</defName>
+		<label>OmniBot</label>
+		<description>A Tier 1 (workskill 4) unit capable of doing the jobs of all the other robots. (NP=P)</description>
+		<statBases>
+			<ConstructSuccessChance>1.25</ConstructSuccessChance>
+			<MiningYield>1</MiningYield>
+			<MedicalSurgerySuccessChance>1</MedicalSurgerySuccessChance>
+			<PlantHarvestYield>1</PlantHarvestYield>
+			<DrugHarvestYield>1</DrugHarvestYield>
+		</statBases>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Hauling</li>
+				<li>BasicWorker</li>
+				<li>Cleaning</li>
+				<li>Cooking</li>
+				<li>PlantCutting</li>
+				<li>Growing</li>
+				<li>Doctor</li>
+				<li>Smithing</li>
+				<li>Tailoring</li>
+				<li>Crafting</li>
+				<li>Construction</li>
+				<li>Mining</li>
+				<li>Firefighter</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Hauling>2</Hauling>
+				<BasicWorker>2</BasicWorker>
+				<Cleaning>3</Cleaning>
+				<Cooking>2</Cooking>
+				<PlantCutting>2</PlantCutting>
+				<Growing>2</Growing>
+				<Doctor>1</Doctor>
+				<Smithing>2</Smithing>
+				<Tailoring>2</Tailoring>
+				<Crafting>2</Crafting>
+				<Construction>2</Construction>
+				<Mining>2</Mining>
+				<Firefighter>1</Firefighter>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Hauling</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Cleaning</workTypeDef><priority>3</priority></li>
+			<li><workTypeDef>Cooking</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>PlantCutting</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Growing</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Doctor</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>Smithing</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Tailoring</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Crafting</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Construction</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Mining</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Firefighter</workTypeDef><priority>1</priority></li>
+		</robotWorkTypes>
+		<modExtensions>
+			<li Class="AIRobot.RobotWorkGiverAllowlist">
+				<allow>
+					<li>FillFermentingBarrel</li>
+					<li>TakeBeerOutOfFermentingBarrel</li>
+					<li>Drill</li>
+				</allow>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_II" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_Omni_II</defName>
+		<label>OmniBot</label>
+		<description>A Tier 2 (workskill 8) unit capable of doing the jobs of all the other robots. (NP=P)</description>
+		<statBases>
+			<ConstructSuccessChance>1.5</ConstructSuccessChance>
+			<MiningYield>1.3</MiningYield>
+			<MedicalSurgerySuccessChance>1.3</MedicalSurgerySuccessChance>
+			<PlantHarvestYield>1.3</PlantHarvestYield>
+			<DrugHarvestYield>1.3</DrugHarvestYield>
+		</statBases>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Hauling</li>
+				<li>BasicWorker</li>
+				<li>Cleaning</li>
+				<li>Cooking</li>
+				<li>PlantCutting</li>
+				<li>Growing</li>
+				<li>Doctor</li>
+				<li>Smithing</li>
+				<li>Tailoring</li>
+				<li>Crafting</li>
+				<li>Construction</li>
+				<li>Mining</li>
+				<li>Firefighter</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Hauling>2</Hauling>
+				<BasicWorker>2</BasicWorker>
+				<Cleaning>3</Cleaning>
+				<Cooking>2</Cooking>
+				<PlantCutting>2</PlantCutting>
+				<Growing>2</Growing>
+				<Doctor>1</Doctor>
+				<Smithing>2</Smithing>
+				<Tailoring>2</Tailoring>
+				<Crafting>2</Crafting>
+				<Construction>2</Construction>
+				<Mining>2</Mining>
+				<Firefighter>1</Firefighter>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Hauling</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Cleaning</workTypeDef><priority>3</priority></li>
+			<li><workTypeDef>Cooking</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>PlantCutting</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Growing</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Doctor</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>Smithing</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Tailoring</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Crafting</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Construction</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Mining</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Firefighter</workTypeDef><priority>1</priority></li>
+		</robotWorkTypes>
+		<modExtensions>
+			<li Class="AIRobot.RobotWorkGiverAllowlist">
+				<allow>
+					<li>FillFermentingBarrel</li>
+					<li>TakeBeerOutOfFermentingBarrel</li>
+					<li>Drill</li>
+				</allow>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_III" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_Omni_III</defName>
+		<label>OmniBot</label>
+		<description>A Tier 3 (workskill 13) unit capable of doing the jobs of all the other robots. (NP=P)</description>
+		<statBases>
+			<ConstructSuccessChance>1.75</ConstructSuccessChance>
+			<MiningYield>1.6</MiningYield>
+			<MedicalSurgerySuccessChance>1.6</MedicalSurgerySuccessChance>
+			<PlantHarvestYield>1.6</PlantHarvestYield>
+			<DrugHarvestYield>1.6</DrugHarvestYield>
+		</statBases>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Hauling</li>
+				<li>BasicWorker</li>
+				<li>Cleaning</li>
+				<li>Cooking</li>
+				<li>PlantCutting</li>
+				<li>Growing</li>
+				<li>Doctor</li>
+				<li>Smithing</li>
+				<li>Tailoring</li>
+				<li>Crafting</li>
+				<li>Construction</li>
+				<li>Mining</li>
+				<li>Firefighter</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Hauling>2</Hauling>
+				<BasicWorker>2</BasicWorker>
+				<Cleaning>3</Cleaning>
+				<Cooking>2</Cooking>
+				<PlantCutting>2</PlantCutting>
+				<Growing>2</Growing>
+				<Doctor>1</Doctor>
+				<Smithing>2</Smithing>
+				<Tailoring>2</Tailoring>
+				<Crafting>2</Crafting>
+				<Construction>2</Construction>
+				<Mining>2</Mining>
+				<Firefighter>1</Firefighter>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Hauling</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Cleaning</workTypeDef><priority>3</priority></li>
+			<li><workTypeDef>Cooking</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>PlantCutting</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Growing</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Doctor</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>Smithing</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Tailoring</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Crafting</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Construction</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Mining</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Firefighter</workTypeDef><priority>1</priority></li>
+		</robotWorkTypes>
+		<modExtensions>
+			<li Class="AIRobot.RobotWorkGiverAllowlist">
+				<allow>
+					<li>FillFermentingBarrel</li>
+					<li>TakeBeerOutOfFermentingBarrel</li>
+					<li>Drill</li>
+				</allow>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_IV" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_Omni_IV</defName>
+		<label>OmniBot</label>
+		<description>A Tier 4 (workskill 16) unit capable of doing the jobs of all the other robots. (NP=P)</description>
+		<statBases>
+			<ConstructSuccessChance>2</ConstructSuccessChance>
+			<MiningYield>1.9</MiningYield>
+			<MedicalSurgerySuccessChance>1.9</MedicalSurgerySuccessChance>
+			<PlantHarvestYield>1.9</PlantHarvestYield>
+			<DrugHarvestYield>1.9</DrugHarvestYield>
+		</statBases>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Hauling</li>
+				<li>BasicWorker</li>
+				<li>Cleaning</li>
+				<li>Cooking</li>
+				<li>PlantCutting</li>
+				<li>Growing</li>
+				<li>Doctor</li>
+				<li>Smithing</li>
+				<li>Tailoring</li>
+				<li>Crafting</li>
+				<li>Construction</li>
+				<li>Mining</li>
+				<li>Firefighter</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Hauling>2</Hauling>
+				<BasicWorker>2</BasicWorker>
+				<Cleaning>3</Cleaning>
+				<Cooking>2</Cooking>
+				<PlantCutting>2</PlantCutting>
+				<Growing>2</Growing>
+				<Doctor>1</Doctor>
+				<Smithing>2</Smithing>
+				<Tailoring>2</Tailoring>
+				<Crafting>2</Crafting>
+				<Construction>2</Construction>
+				<Mining>2</Mining>
+				<Firefighter>1</Firefighter>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Hauling</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Cleaning</workTypeDef><priority>3</priority></li>
+			<li><workTypeDef>Cooking</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>PlantCutting</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Growing</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Doctor</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>Smithing</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Tailoring</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Crafting</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Construction</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Mining</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Firefighter</workTypeDef><priority>1</priority></li>
+		</robotWorkTypes>
+		<modExtensions>
+			<li Class="AIRobot.RobotWorkGiverAllowlist">
+				<allow>
+					<li>FillFermentingBarrel</li>
+					<li>TakeBeerOutOfFermentingBarrel</li>
+					<li>Drill</li>
+				</allow>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="RPP_Bot_V" Class="AIRobot.X2_ThingDef_AIRobot">
+		<defName>RPP_Bot_Omni_V</defName>
+		<label>OmniBot</label>
+		<description>A Tier 5 (workskill 20) unit capable of doing the jobs of all the other robots. (NP=P)</description>
+		<statBases>
+			<ConstructSuccessChance>2.5</ConstructSuccessChance>
+			<MiningYield>2.25</MiningYield>
+			<MedicalSurgerySuccessChance>2.25</MedicalSurgerySuccessChance>
+			<PlantHarvestYield>2.25</PlantHarvestYield>
+			<DrugHarvestYield>2.25</DrugHarvestYield>
+			<MiningSpeed>4</MiningSpeed>
+		</statBases>
+		<race>
+			<mechEnabledWorkTypes>
+				<li>Hauling</li>
+				<li>BasicWorker</li>
+				<li>Cleaning</li>
+				<li>Cooking</li>
+				<li>PlantCutting</li>
+				<li>Growing</li>
+				<li>Doctor</li>
+				<li>Smithing</li>
+				<li>Tailoring</li>
+				<li>Crafting</li>
+				<li>Construction</li>
+				<li>Mining</li>
+				<li>Firefighter</li>
+			</mechEnabledWorkTypes>
+			<mechWorkTypePriorities>
+				<Hauling>2</Hauling>
+				<BasicWorker>2</BasicWorker>
+				<Cleaning>3</Cleaning>
+				<Cooking>2</Cooking>
+				<PlantCutting>2</PlantCutting>
+				<Growing>2</Growing>
+				<Doctor>1</Doctor>
+				<Smithing>2</Smithing>
+				<Tailoring>2</Tailoring>
+				<Crafting>2</Crafting>
+				<Construction>2</Construction>
+				<Mining>2</Mining>
+				<Firefighter>1</Firefighter>
+			</mechWorkTypePriorities>
+		</race>
+		<!-- legacy list of the original mods; the work itself comes from mechEnabledWorkTypes -->
+		<robotWorkTypes>
+			<li><workTypeDef>Hauling</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Cleaning</workTypeDef><priority>3</priority></li>
+			<li><workTypeDef>Cooking</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>PlantCutting</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Growing</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Doctor</workTypeDef><priority>1</priority></li>
+			<li><workTypeDef>Smithing</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Tailoring</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Crafting</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Construction</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Mining</workTypeDef><priority>2</priority></li>
+			<li><workTypeDef>Firefighter</workTypeDef><priority>1</priority></li>
+		</robotWorkTypes>
+		<modExtensions>
+			<li Class="AIRobot.RobotWorkGiverAllowlist">
+				<allow>
+					<li>FillFermentingBarrel</li>
+					<li>TakeBeerOutOfFermentingBarrel</li>
+					<li>Drill</li>
+				</allow>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+</Defs>

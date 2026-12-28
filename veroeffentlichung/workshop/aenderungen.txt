@@ -1,0 +1,3 @@
+1.0.0
+
+First public release, for RimWorld 1.7. Reworks and replaces Misc. Robots and Misc. Robots++.

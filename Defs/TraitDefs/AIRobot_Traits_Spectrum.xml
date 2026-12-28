@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework. Derived from Misc. Robots (Haplo), CC BY-SA 4.0; see CREDITS.md. -->
+<Defs>
+
+	<!-- Kept defName only. Commonality 0: the old 0.0001 let the trait roll on human pawns. The old mods never
+	     assigned it to robots and neither does the rework (robots would gain these stat offsets). -->
+
+  <TraitDef>
+    <defName>AIRobot_BaseTrait</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>Robot</label>
+        <description>NAME is a robot. As a robot HE is a bit faster and not sensitive to psychic phenomena.</description>
+        <degree>1</degree>
+        <statOffsets>
+          <MoveSpeed>0.1</MoveSpeed>
+          <WorkSpeedGlobal>0.2</WorkSpeedGlobal>
+          <PsychicSensitivity>-1</PsychicSensitivity>
+		  <ToxicResistance>0.95</ToxicResistance>
+		  <MentalBreakThreshold>-0.9</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+</Defs>

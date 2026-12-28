@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework: the precept "Mechanoid labor: enhanced" (WorkSpeedGlobalOffsetMech +20 %) reaches robots.
+     Vanilla's StatPart_OverseerStatOffset only works for mechs with an overseer. The part self-gates in code on Ideology,
+     a primary ideo and an own robot, so it is inert for everything else; Biotech (the WorkSpeedGlobalOffsetMech stat) is a
+     hard dependency of the mod. Idempotent: added only when the part is not there yet. -->
+<Patch>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/StatDef[defName="WorkSpeedGlobal"]/parts/li[@Class="AIRobot.StatPart_RobotIdeoMechOffset"]</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="WorkSpeedGlobal"]/parts</xpath>
+			<value>
+				<li Class="AIRobot.StatPart_RobotIdeoMechOffset">
+					<stat>WorkSpeedGlobalOffsetMech</stat>
+				</li>
+			</value>
+		</nomatch>
+	</Operation>
+
+</Patch>

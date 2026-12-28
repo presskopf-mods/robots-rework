@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework. -->
+<Defs>
+
+	<!-- Permanent, whole-body, hidden. Its only job is to enable the AIRobot_Battery need on robots.
+	     keepOnBodyPartRestoration: part restoration (repair) must never strip it. -->
+	<HediffDef>
+		<defName>AIRobot_PowerCore</defName>
+		<label>power core</label>
+		<description>The robot's power core. It keeps the battery running.</description>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+		<tendable>false</tendable>
+		<makesAlert>false</makesAlert>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<stages>
+			<li>
+				<becomeVisible>false</becomeVisible>
+				<enablesNeeds>
+					<li>AIRobot_Battery</li>
+				</enablesNeeds>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Marks the shut-down state (empty battery). No capacity changes: the robot is not "downed", it keeps its
+	     inventory and is carried to its station. Cleared by the mod when the battery passes the restart threshold. -->
+	<HediffDef>
+		<defName>AIRobot_Shutdown</defName>
+		<label>shut down</label>
+		<description>The robot's battery ran empty and it shut itself down. It restarts once it has been carried to its station and recharged.</description>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+		<tendable>false</tendable>
+		<makesAlert>false</makesAlert>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+	</HediffDef>
+
+</Defs>

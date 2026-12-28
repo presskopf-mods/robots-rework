@@ -1,0 +1,550 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework. Derived from Misc. Robots++ (cabmoomoo, Alaestor), CC BY-SA 4.0; see CREDITS.md. -->
+
+<Defs>
+
+	<!-- Research gating (fixes the lost tier gate of Robots++): every recipe lists researchPrerequisites =
+	     its tier matrix research (abstract tier parent) + its type research (concrete recipe). List nodes
+	     concatenate through inheritance, so the concrete recipe adds to the parent's list. -->
+
+	<!--******** META ********-->
+
+	<RecipeDef Abstract="True" Name="RPP_Recipe_FastItem">
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<workAmount>100</workAmount>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+		<skillRequirements><Crafting>4</Crafting></skillRequirements>
+		<jobString>Engineering Robotics.</jobString>
+		<recipeUsers><li>Table_RPP_RoboticsBench</li></recipeUsers>
+	</RecipeDef>
+
+	<RecipeDef Abstract="True" Name="RPP_Recipe_Matrix">
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<workAmount>5000</workAmount>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+		<jobString>Engineering Robotics.</jobString>
+		<recipeUsers><li>Table_RPP_RoboticsBench</li></recipeUsers>
+	</RecipeDef>
+
+	<RecipeDef Abstract="True" Name="RPP_Recipe_Bot" ParentName="RPP_Recipe_Matrix">
+	</RecipeDef>
+
+	<!--******** TIER META ********-->
+
+	<RecipeDef Abstract="True" Name="RPP_Recipe_Bot_I" ParentName="RPP_Recipe_Bot">
+		<workAmount>6000</workAmount>
+		<skillRequirements><Crafting>4</Crafting></skillRequirements>
+		<ingredients>
+			<li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>20</count></li>
+			<li><filter><thingDefs><li>RPP_Matrix_I</li></thingDefs></filter><count>1</count></li>
+		</ingredients>
+		<fixedIngredientFilter><thingDefs><li>Steel</li><li>RPP_Matrix_I</li></thingDefs></fixedIngredientFilter>
+		<researchPrerequisites>
+			<li>RPP_Research_Matrix_I</li>
+		</researchPrerequisites>
+	</RecipeDef>
+
+	<RecipeDef Abstract="True" Name="RPP_Recipe_Bot_II" ParentName="RPP_Recipe_Bot">
+		<workAmount>8000</workAmount>
+		<skillRequirements><Crafting>8</Crafting></skillRequirements>
+		<ingredients>
+			<li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>75</count></li>
+			<li><filter><thingDefs><li>RPP_Matrix_II</li></thingDefs></filter><count>1</count></li>
+		</ingredients>
+		<fixedIngredientFilter><thingDefs><li>Steel</li><li>RPP_Matrix_II</li></thingDefs></fixedIngredientFilter>
+		<researchPrerequisites>
+			<li>RPP_Research_Matrix_II</li>
+		</researchPrerequisites>
+	</RecipeDef>
+
+	<RecipeDef Abstract="True" Name="RPP_Recipe_Bot_III" ParentName="RPP_Recipe_Bot">
+		<workAmount>10000</workAmount>
+		<skillRequirements><Crafting>13</Crafting></skillRequirements>
+		<ingredients>
+			<li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>25</count></li>
+			<li><filter><thingDefs><li>RPP_Matrix_III</li></thingDefs></filter><count>1</count></li>
+		</ingredients>
+		<fixedIngredientFilter><thingDefs><li>Plasteel</li><li>RPP_Matrix_III</li></thingDefs></fixedIngredientFilter>
+		<researchPrerequisites>
+			<li>RPP_Research_Matrix_III</li>
+		</researchPrerequisites>
+	</RecipeDef>
+
+	<RecipeDef Abstract="True" Name="RPP_Recipe_Bot_IV" ParentName="RPP_Recipe_Bot">
+		<workAmount>12000</workAmount>
+		<skillRequirements><Crafting>16</Crafting></skillRequirements>
+		<ingredients>
+			<li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>40</count></li>
+			<li><filter><thingDefs><li>RPP_Matrix_IV</li></thingDefs></filter><count>1</count></li>
+		</ingredients>
+		<fixedIngredientFilter><thingDefs><li>Plasteel</li><li>RPP_Matrix_IV</li></thingDefs></fixedIngredientFilter>
+		<researchPrerequisites>
+			<li>RPP_Research_Matrix_IV</li>
+		</researchPrerequisites>
+	</RecipeDef>
+
+	<RecipeDef Abstract="True" Name="RPP_Recipe_Bot_V" ParentName="RPP_Recipe_Bot">
+		<workAmount>14000</workAmount>
+		<skillRequirements><Crafting>20</Crafting></skillRequirements>
+		<ingredients>
+			<li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>75</count></li>
+			<li><filter><thingDefs><li>RPP_Matrix_V</li></thingDefs></filter><count>1</count></li>
+		</ingredients>
+		<fixedIngredientFilter><thingDefs><li>Plasteel</li><li>RPP_Matrix_V</li></thingDefs></fixedIngredientFilter>
+		<researchPrerequisites>
+			<li>RPP_Research_Matrix_V</li>
+		</researchPrerequisites>
+	</RecipeDef>
+
+	<!--******** INHERIT ********-->
+
+	<!-- resource -->
+
+	<RecipeDef ParentName="RPP_Recipe_FastItem">
+		<defName>RPP_Production_Component</defName>
+		<label>make robotic component</label>
+		<description>Produce Robotic Components which are used as logic circuits within a Robotic Matrix.</description>
+		<ingredients>
+			<li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>5</count></li>
+			<li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>20</count></li>
+			<li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>2</count></li>
+		</ingredients>
+		<fixedIngredientFilter><thingDefs><li>Silver</li><li>Steel</li><li>ComponentIndustrial</li></thingDefs></fixedIngredientFilter>
+		<products><RPP_Component>1</RPP_Component></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Fundamentals</li>
+		</researchPrerequisites>
+	</RecipeDef>
+
+	<!-- matrices -->
+
+	<RecipeDef ParentName="RPP_Recipe_Matrix">
+		<defName>RPP_Production_Matrix_I</defName>
+		<label>make robotic matrix (Simple)</label>
+		<description>Produce a tier-1 robotic logical matrix for crafting a robot that has a workskill of 4.</description>
+		<ingredients>
+			<li><filter><thingDefs><li>RPP_Component</li></thingDefs></filter><count>2</count></li>
+			<li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>2</count></li>
+		</ingredients>
+		<fixedIngredientFilter><thingDefs><li>RPP_Component</li><li>ComponentIndustrial</li></thingDefs></fixedIngredientFilter>
+		<products><RPP_Matrix_I>1</RPP_Matrix_I></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Matrix_I</li>
+		</researchPrerequisites>
+	</RecipeDef>
+
+	<RecipeDef ParentName="RPP_Recipe_Matrix">
+		<defName>RPP_Production_Matrix_II</defName>
+		<label>make robotic matrix (Basic)</label>
+		<description>Produce a tier-2 robotic logical matrix for crafting a robot that has a workskill of 8.</description>
+		<ingredients>
+			<li><filter><thingDefs><li>RPP_Component</li></thingDefs></filter><count>5</count></li>
+			<li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>3</count></li>
+		</ingredients>
+		<fixedIngredientFilter><thingDefs><li>RPP_Component</li><li>ComponentIndustrial</li></thingDefs></fixedIngredientFilter>
+		<products><RPP_Matrix_II>1</RPP_Matrix_II></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Matrix_II</li>
+		</researchPrerequisites>
+	</RecipeDef>
+
+	<RecipeDef ParentName="RPP_Recipe_Matrix">
+		<defName>RPP_Production_Matrix_III</defName>
+		<label>make robotic matrix (Intermediate)</label>
+		<description>Produce a tier-3 robotic logical matrix for crafting a robot that has a workskill of 13.</description>
+		<ingredients>
+			<li><filter><thingDefs><li>RPP_Component</li></thingDefs></filter><count>10</count></li>
+			<li><filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter><count>2</count></li>
+			<li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>1</count></li>
+		</ingredients>
+		<fixedIngredientFilter><thingDefs><li>RPP_Component</li><li>ComponentSpacer</li><li>Gold</li></thingDefs></fixedIngredientFilter>
+		<products><RPP_Matrix_III>1</RPP_Matrix_III></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Matrix_III</li>
+		</researchPrerequisites>
+	</RecipeDef>
+
+	<RecipeDef ParentName="RPP_Recipe_Matrix">
+		<defName>RPP_Production_Matrix_IV</defName>
+		<label>make robotic matrix (Advanced)</label>
+		<description>Produce a tier-4 robotic logical matrix for crafting a robot that has a workskill of 16.</description>
+		<ingredients>
+			<li><filter><thingDefs><li>RPP_Component</li></thingDefs></filter><count>20</count></li>
+			<li><filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter><count>4</count></li>
+			<li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>5</count></li>
+		</ingredients>
+		<fixedIngredientFilter><thingDefs><li>RPP_Component</li><li>ComponentSpacer</li><li>Gold</li></thingDefs></fixedIngredientFilter>
+		<products><RPP_Matrix_IV>1</RPP_Matrix_IV></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Matrix_IV</li>
+		</researchPrerequisites>
+	</RecipeDef>
+
+	<RecipeDef ParentName="RPP_Recipe_Matrix">
+		<defName>RPP_Production_Matrix_V</defName>
+		<label>make robotic matrix (Anti-Logic)</label>
+		<description>Produce a tier-5 Anti-Logic Matrix for crafting a robot that has a workskill of 20.\nNP=P</description>
+		<ingredients>
+			<li><filter><thingDefs><li>RPP_Component</li></thingDefs></filter><count>40</count></li>
+			<li><filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter><count>8</count></li>
+			<li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>20</count></li>
+			<li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>10</count></li>
+		</ingredients>
+		<fixedIngredientFilter><thingDefs><li>RPP_Component</li><li>ComponentSpacer</li><li>Silver</li><li>Gold</li></thingDefs></fixedIngredientFilter>
+		<products><RPP_Matrix_V>1</RPP_Matrix_V></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Matrix_V</li>
+		</researchPrerequisites>
+	</RecipeDef>
+
+	<!-- robots (the product is the base station that comes with the robot) -->
+
+	<RecipeDef ParentName="RPP_Recipe_Bot_I">
+		<defName>RPP_Production_Hauler_I</defName>
+		<label>make hauler bot (Tier 1)</label>
+		<description>Produce a unit capable of Hauling.</description>
+		<products><AIRobot_RechargeStation_Hauler>1</AIRobot_RechargeStation_Hauler></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Hauler_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_II">
+		<defName>RPP_Production_Hauler_II</defName>
+		<label>make hauler bot (Tier 2)</label>
+		<description>Produce a unit capable of Hauling.</description>
+		<products><AIRobot_RechargeStation_Hauler_II>1</AIRobot_RechargeStation_Hauler_II></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Hauler_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_III">
+		<defName>RPP_Production_Hauler_III</defName>
+		<label>make hauler bot (Tier 3)</label>
+		<description>Produce a unit capable of Hauling.</description>
+		<products><AIRobot_RechargeStation_Hauler_III>1</AIRobot_RechargeStation_Hauler_III></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Hauler_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_IV">
+		<defName>RPP_Production_Hauler_IV</defName>
+		<label>make hauler bot (Tier 4)</label>
+		<description>Produce a unit capable of Hauling.</description>
+		<products><AIRobot_RechargeStation_Hauler_IV>1</AIRobot_RechargeStation_Hauler_IV></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Hauler_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_V">
+		<defName>RPP_Production_Hauler_V</defName>
+		<label>make hauler bot (Tier 5)</label>
+		<description>Produce a unit capable of Hauling.</description>
+		<products><AIRobot_RechargeStation_Hauler_V>1</AIRobot_RechargeStation_Hauler_V></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Hauler_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+
+	<RecipeDef ParentName="RPP_Recipe_Bot_I">
+		<defName>RPP_Production_Cleaner_I</defName>
+		<label>make cleaner bot (Tier 1)</label>
+		<description>Produce a unit capable of Cleaning.</description>
+		<products><AIRobot_RechargeStation_Cleaner>1</AIRobot_RechargeStation_Cleaner></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Cleaner_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_II">
+		<defName>RPP_Production_Cleaner_II</defName>
+		<label>make cleaner bot (Tier 2)</label>
+		<description>Produce a unit capable of Cleaning.</description>
+		<products><AIRobot_RechargeStation_Cleaner_II>1</AIRobot_RechargeStation_Cleaner_II></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Cleaner_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_III">
+		<defName>RPP_Production_Cleaner_III</defName>
+		<label>make cleaner bot (Tier 3)</label>
+		<description>Produce a unit capable of Cleaning.</description>
+		<products><AIRobot_RechargeStation_Cleaner_III>1</AIRobot_RechargeStation_Cleaner_III></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Cleaner_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_IV">
+		<defName>RPP_Production_Cleaner_IV</defName>
+		<label>make cleaner bot (Tier 4)</label>
+		<description>Produce a unit capable of Cleaning.</description>
+		<products><AIRobot_RechargeStation_Cleaner_IV>1</AIRobot_RechargeStation_Cleaner_IV></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Cleaner_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_V">
+		<defName>RPP_Production_Cleaner_V</defName>
+		<label>make cleaner bot (Tier 5)</label>
+		<description>Produce a unit capable of Cleaning.</description>
+		<products><AIRobot_RechargeStation_Cleaner_V>1</AIRobot_RechargeStation_Cleaner_V></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Cleaner_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+
+	<RecipeDef ParentName="RPP_Recipe_Bot_I">
+		<defName>RPP_Production_Builder_I</defName>
+		<label>make builder bot (Tier 1)</label>
+		<description>Produce a unit capable of construction, deconstruction, mining, and repairing with workskill 4.</description>
+		<products><RPP_RechargeStation_Builder_I>1</RPP_RechargeStation_Builder_I></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Builder_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_II">
+		<defName>RPP_Production_Builder_II</defName>
+		<label>make builder bot (Tier 2)</label>
+		<description>Produce a unit capable of construction, deconstruction, mining, and repairing with workskill 8.</description>
+		<products><RPP_RechargeStation_Builder_II>1</RPP_RechargeStation_Builder_II></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Builder_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_III">
+		<defName>RPP_Production_Builder_III</defName>
+		<label>make builder bot (Tier 3)</label>
+		<description>Produce a unit capable of construction, deconstruction, mining, and repairing with workskill 13.</description>
+		<products><RPP_RechargeStation_Builder_III>1</RPP_RechargeStation_Builder_III></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Builder_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_IV">
+		<defName>RPP_Production_Builder_IV</defName>
+		<label>make builder bot (Tier 4)</label>
+		<description>Produce a unit capable of construction, deconstruction, mining, and repairing with workskill 16.</description>
+		<products><RPP_RechargeStation_Builder_IV>1</RPP_RechargeStation_Builder_IV></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Builder_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_V">
+		<defName>RPP_Production_Builder_V</defName>
+		<label>make builder bot (Tier 5)</label>
+		<description>Produce a unit capable of construction, deconstruction, mining, and repairing with workskill 20.</description>
+		<products><RPP_RechargeStation_Builder_V>1</RPP_RechargeStation_Builder_V></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Builder_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+
+	<RecipeDef ParentName="RPP_Recipe_Bot_I">
+		<defName>RPP_Production_Crafter_I</defName>
+		<label>make crafter bot (Tier 1)</label>
+		<description>Produce a unit capable of crafting, smithing, and tailoring with a workskill of 4.</description>
+		<products><RPP_RechargeStation_Crafter_I>1</RPP_RechargeStation_Crafter_I></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Crafter_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_II">
+		<defName>RPP_Production_Crafter_II</defName>
+		<label>make crafter bot (Tier 2)</label>
+		<description>Produce a unit capable of crafting, smithing, and tailoring with a workskill of 8.</description>
+		<products><RPP_RechargeStation_Crafter_II>1</RPP_RechargeStation_Crafter_II></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Crafter_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_III">
+		<defName>RPP_Production_Crafter_III</defName>
+		<label>make crafter bot (Tier 3)</label>
+		<description>Produce a unit capable of crafting, smithing, and tailoring with a workskill of 13.</description>
+		<products><RPP_RechargeStation_Crafter_III>1</RPP_RechargeStation_Crafter_III></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Crafter_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_IV">
+		<defName>RPP_Production_Crafter_IV</defName>
+		<label>make crafter bot (Tier 4)</label>
+		<description>Produce a unit capable of crafting, smithing, and tailoring with a workskill of 16.</description>
+		<products><RPP_RechargeStation_Crafter_IV>1</RPP_RechargeStation_Crafter_IV></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Crafter_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_V">
+		<defName>RPP_Production_Crafter_V</defName>
+		<label>make crafter bot (Tier 5)</label>
+		<description>Produce a unit capable of crafting, smithing, and tailoring with a workskill of 20.</description>
+		<products><RPP_RechargeStation_Crafter_V>1</RPP_RechargeStation_Crafter_V></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Crafter_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+
+	<RecipeDef ParentName="RPP_Recipe_Bot_I">
+		<defName>RPP_Production_ER_I</defName>
+		<label>make ER bot (Tier 1)</label>
+		<description>Produce a unit capable of treating patients and fighting fires with a workskill of 4.</description>
+		<products><RPP_RechargeStation_ER_I>1</RPP_RechargeStation_ER_I></products>
+		<researchPrerequisites>
+			<li>RPP_Research_ER_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_II">
+		<defName>RPP_Production_ER_II</defName>
+		<label>make ER bot (Tier 2)</label>
+		<description>Produce a unit capable of treating patients and fighting fires with a workskill of 8.</description>
+		<products><RPP_RechargeStation_ER_II>1</RPP_RechargeStation_ER_II></products>
+		<researchPrerequisites>
+			<li>RPP_Research_ER_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_III">
+		<defName>RPP_Production_ER_III</defName>
+		<label>make ER bot (Tier 3)</label>
+		<description>Produce a unit capable of treating patients and fighting fires with a workskill of 13.</description>
+		<products><RPP_RechargeStation_ER_III>1</RPP_RechargeStation_ER_III></products>
+		<researchPrerequisites>
+			<li>RPP_Research_ER_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_IV">
+		<defName>RPP_Production_ER_IV</defName>
+		<label>make ER bot (Tier 4)</label>
+		<description>Produce a unit capable of treating patients and fighting fires with a workskill of 16.</description>
+		<products><RPP_RechargeStation_ER_IV>1</RPP_RechargeStation_ER_IV></products>
+		<researchPrerequisites>
+			<li>RPP_Research_ER_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_V">
+		<defName>RPP_Production_ER_V</defName>
+		<label>make ER bot (Tier 5)</label>
+		<description>Produce a unit capable of treating patients and fighting fires with a workskill of 20.</description>
+		<products><RPP_RechargeStation_ER_V>1</RPP_RechargeStation_ER_V></products>
+		<researchPrerequisites>
+			<li>RPP_Research_ER_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+
+	<RecipeDef ParentName="RPP_Recipe_Bot_I">
+		<defName>RPP_Production_Kitchen_I</defName>
+		<label>make kitchen bot (Tier 1)</label>
+		<description>Produce a unit capable of cooking and tending to plants with a workskill of 4.</description>
+		<products><RPP_RechargeStation_Kitchen_I>1</RPP_RechargeStation_Kitchen_I></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Kitchen_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_II">
+		<defName>RPP_Production_Kitchen_II</defName>
+		<label>make kitchen bot (Tier 2)</label>
+		<description>Produce a unit capable of cooking and tending to plants with a workskill of 8.</description>
+		<products><RPP_RechargeStation_Kitchen_II>1</RPP_RechargeStation_Kitchen_II></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Kitchen_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_III">
+		<defName>RPP_Production_Kitchen_III</defName>
+		<label>make kitchen bot (Tier 3)</label>
+		<description>Produce a unit capable of cooking and tending to plants with a workskill of 13.</description>
+		<products><RPP_RechargeStation_Kitchen_III>1</RPP_RechargeStation_Kitchen_III></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Kitchen_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_IV">
+		<defName>RPP_Production_Kitchen_IV</defName>
+		<label>make kitchen bot (Tier 4)</label>
+		<description>Produce a unit capable of cooking and tending to plants with a workskill of 16.</description>
+		<products><RPP_RechargeStation_Kitchen_IV>1</RPP_RechargeStation_Kitchen_IV></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Kitchen_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_V">
+		<defName>RPP_Production_Kitchen_V</defName>
+		<label>make kitchen bot (Tier 5)</label>
+		<description>Produce a unit capable of cooking and tending to plants with a workskill of 20.</description>
+		<products><RPP_RechargeStation_Kitchen_V>1</RPP_RechargeStation_Kitchen_V></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Kitchen_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+
+	<RecipeDef ParentName="RPP_Recipe_Bot_I">
+		<defName>RPP_Production_Omni_I</defName>
+		<label>make Omni-bot (Tier 1)</label>
+		<description>Produce a unit capable of doing the jobs of all the other robots with a workskill of 4.</description>
+		<products><RPP_RechargeStation_Omni_I>1</RPP_RechargeStation_Omni_I></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Omni_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_II">
+		<defName>RPP_Production_Omni_II</defName>
+		<label>make Omni-bot (Tier 2)</label>
+		<description>Produce a unit capable of doing the jobs of all the other robots with a workskill of 8.</description>
+		<products><RPP_RechargeStation_Omni_II>1</RPP_RechargeStation_Omni_II></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Omni_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_III">
+		<defName>RPP_Production_Omni_III</defName>
+		<label>make Omni-bot (Tier 3)</label>
+		<description>Produce a unit capable of doing the jobs of all the other robots with a workskill of 13.</description>
+		<products><RPP_RechargeStation_Omni_III>1</RPP_RechargeStation_Omni_III></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Omni_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_IV">
+		<defName>RPP_Production_Omni_IV</defName>
+		<label>make Omni-bot (Tier 4)</label>
+		<description>Produce a unit capable of doing the jobs of all the other robots with a workskill of 16.</description>
+		<products><RPP_RechargeStation_Omni_IV>1</RPP_RechargeStation_Omni_IV></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Omni_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+	<RecipeDef ParentName="RPP_Recipe_Bot_V">
+		<defName>RPP_Production_Omni_V</defName>
+		<label>make Omni-bot (Tier 5)</label>
+		<description>Produce a unit capable of doing the jobs of all the other robots with a workskill of 20.</description>
+		<products><RPP_RechargeStation_Omni_V>1</RPP_RechargeStation_Omni_V></products>
+		<researchPrerequisites>
+			<li>RPP_Research_Omni_All</li>
+		</researchPrerequisites>
+	</RecipeDef>
+
+	<!-- recycling: also offered at the electric smelter through recipeUsers (replaces the old ElectricSmelter patch) -->
+
+	<RecipeDef>
+		<defName>RPP_Recycle_Matrix</defName>
+		<label>recycle robotic matrix</label>
+		<description>Recycle one robotic matrix to recover some of its components.</description>
+		<jobString>Recycling a robotic matrix.</jobString>
+		<recipeUsers><li>ElectricSmelter</li></recipeUsers>
+		<workAmount>1600</workAmount>
+		<workSpeedStat>SmeltingSpeed</workSpeedStat>
+		<effectWorking>Smelt</effectWorking>
+		<soundWorking>Recipe_Smelt</soundWorking>
+		<ingredients>
+			<li>
+				<count>1</count>
+				<filter><categories><li>RPP_Matrices</li></categories></filter>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter><categories><li>RPP_Matrices</li></categories></fixedIngredientFilter>
+		<specialProducts><li>Smelted</li></specialProducts>
+	</RecipeDef>
+
+</Defs>

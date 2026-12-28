@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework. Derived from Misc. Robots (Haplo), CC BY-SA 4.0; see CREDITS.md. -->
+<Defs>
+
+	<BodyDef>
+		<defName>AIRobot</defName>
+		<label>robot</label>
+		<corePart>
+			<def>AIRobot_Thorax</def>
+			<height>Middle</height>
+			<depth>Outside</depth>
+			<groups>
+				<li>Torso</li>
+			</groups>
+			<parts>
+				<li>
+					<def>MechanicalNeck</def>
+					<coverage>0.075</coverage>
+					<height>Top</height>
+					<parts>
+						<li>
+							<def>MechanicalHead</def>
+							<coverage>0.72</coverage>
+							<groups>
+								<li>HeadAttackTool</li>
+								<li>FullHead</li>
+							</groups>
+							<parts>
+								<li>
+									<def>AIRobot_ArtificialBrain</def>
+									<coverage>0.14</coverage>
+									<depth>Inside</depth>
+									<groups>
+										<li>FullHead</li>
+									</groups>
+								</li>
+								<li>
+									<def>AIRobot_UnneededData</def>
+									<coverage>0.01</coverage>
+									<depth>Inside</depth>
+									<groups>
+										<li>FullHead</li>
+									</groups>
+								</li>
+								<li>
+									<def>SightSensor</def>
+									<customLabel>left optical sensor</customLabel>
+									<coverage>0.15</coverage>
+									<groups>
+										<li>FullHead</li>
+									</groups>
+								</li>
+								<li>
+									<def>SightSensor</def>
+									<customLabel>right optical sensor</customLabel>
+									<coverage>0.15</coverage>
+									<groups>
+										<li>FullHead</li>
+									</groups>
+								</li>
+								<li>
+									<def>HearingSensor</def>
+									<customLabel>left audio sensor</customLabel>
+									<coverage>0.05</coverage>
+									<groups>
+										<li>FullHead</li>
+									</groups>
+								</li>
+								<li>
+									<def>HearingSensor</def>
+									<customLabel>right audio sensor</customLabel>
+									<coverage>0.05</coverage>
+									<groups>
+										<li>FullHead</li>
+									</groups>
+								</li>
+								<li>
+									<def>SmellSensor</def>
+									<coverage>0.15</coverage>
+									<groups>
+										<li>FullHead</li>
+									</groups>
+								</li>
+								<li>
+									<def>AIRobot_CommUnit</def>
+									<coverage>0.1</coverage>
+									<depth>Inside</depth>
+								</li>
+							</parts>
+						</li>
+					</parts>
+				</li>
+				<li>
+					<def>MechanicalShoulder</def>
+					<customLabel>left shoulder joint</customLabel>
+					<coverage>0.12</coverage>
+					<parts>
+						<li>
+							<def>MechanicalArm</def>
+							<customLabel>left manipulator arm</customLabel>
+							<coverage>0.95</coverage>
+							<parts>
+								<li>
+									<def>MechanicalHand</def>
+									<customLabel>left gripper</customLabel>
+									<coverage>0.2</coverage>
+									<height>Bottom</height>
+									<parts>
+										<li>
+											<def>MechanicalFinger</def>
+											<customLabel>left gripper finger 1</customLabel>
+											<coverage>0.05</coverage>
+											<groups>
+												<li>LeftHand</li>
+											</groups>
+										</li>
+										<li>
+											<def>MechanicalFinger</def>
+											<customLabel>left gripper finger 2</customLabel>
+											<coverage>0.05</coverage>
+											<groups>
+												<li>LeftHand</li>
+											</groups>
+										</li>
+										<li>
+											<def>MechanicalFinger</def>
+											<customLabel>left gripper finger 3</customLabel>
+											<coverage>0.05</coverage>
+											<groups>
+												<li>LeftHand</li>
+											</groups>
+										</li>
+									</parts>
+								</li>
+							</parts>
+						</li>
+					</parts>
+				</li>
+				<li>
+					<def>MechanicalShoulder</def>
+					<customLabel>right shoulder joint</customLabel>
+					<coverage>0.12</coverage>
+					<parts>
+						<li>
+							<def>MechanicalArm</def>
+							<customLabel>right manipulator arm</customLabel>
+							<coverage>0.95</coverage>
+							<parts>
+								<li>
+									<def>MechanicalHand</def>
+									<customLabel>right gripper</customLabel>
+									<coverage>0.2</coverage>
+									<height>Bottom</height>
+									<parts>
+										<li>
+											<def>MechanicalFinger</def>
+											<customLabel>right gripper finger 1</customLabel>
+											<coverage>0.05</coverage>
+											<groups>
+												<li>RightHand</li>
+											</groups>
+										</li>
+										<li>
+											<def>MechanicalFinger</def>
+											<customLabel>right gripper finger 2</customLabel>
+											<coverage>0.05</coverage>
+											<groups>
+												<li>RightHand</li>
+											</groups>
+										</li>
+										<li>
+											<def>MechanicalFinger</def>
+											<customLabel>right gripper finger 3</customLabel>
+											<coverage>0.05</coverage>
+											<groups>
+												<li>RightHand</li>
+											</groups>
+										</li>
+									</parts>
+								</li>
+							</parts>
+						</li>
+					</parts>
+				</li>
+				<li>
+					<def>AIRobot_Spine</def>
+					<coverage>0.02</coverage>
+					<depth>Inside</depth>
+				</li>
+				<li>
+					<def>AIRobot_BatteryLeft</def>
+					<coverage>0.15</coverage>
+					<depth>Inside</depth>
+				</li>
+				<li>
+					<def>AIRobot_BatteryRight</def>
+					<coverage>0.15</coverage>
+					<depth>Inside</depth>
+				</li>
+				<li>
+					<def>AIRobot_MaterialAnalyzer</def>
+					<coverage>0.05</coverage>
+					<depth>Inside</depth>
+				</li>
+				<li>
+					<def>MechanicalLeg</def>
+					<customLabel>left front leg</customLabel>
+					<coverage>0.05</coverage>
+					<height>Bottom</height>
+					<parts>
+						<li>
+							<def>MechanicalFoot</def>
+							<customLabel>left front foot pad</customLabel>
+							<coverage>0.1</coverage>
+						</li>
+					</parts>
+				</li>
+				<li>
+					<def>MechanicalLeg</def>
+					<customLabel>left rear leg</customLabel>
+					<coverage>0.05</coverage>
+					<height>Bottom</height>
+					<parts>
+						<li>
+							<def>MechanicalFoot</def>
+							<customLabel>left rear foot pad</customLabel>
+							<coverage>0.1</coverage>
+						</li>
+					</parts>
+				</li>
+				<li>
+					<def>MechanicalLeg</def>
+					<customLabel>right front leg</customLabel>
+					<coverage>0.05</coverage>
+					<height>Bottom</height>
+					<parts>
+						<li>
+							<def>MechanicalFoot</def>
+							<customLabel>right front foot pad</customLabel>
+							<coverage>0.1</coverage>
+						</li>
+					</parts>
+				</li>
+				<li>
+					<def>MechanicalLeg</def>
+					<customLabel>right rear leg</customLabel>
+					<coverage>0.05</coverage>
+					<height>Bottom</height>
+					<parts>
+						<li>
+							<def>MechanicalFoot</def>
+							<customLabel>right rear foot pad</customLabel>
+							<coverage>0.1</coverage>
+						</li>
+					</parts>
+				</li>
+			</parts>
+		</corePart>
+	</BodyDef>
+
+</Defs>

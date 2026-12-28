@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework compat: fishing for kitchen bots and all Omni bots.
+     Derived from Misc. Robots++ (cabmoomoo, Alaestor), CC BY-SA 4.0; see CREDITS.md.
+     Odyssey defines the work type Fishing. Vanilla Fishing Expanded uses it too when Odyssey is active and defines
+     VCEF_Fishing only when it is not, so Fishing goes first and VCEF_Fishing is the fallback.
+     Robots take their work types from race.mechEnabledWorkTypes and race.mechWorkTypePriorities, so both lists are
+     extended. Gated only on the work type def, whichever mod or fork adds it, so the patch is inert without it; a list
+     that already has the entry is left alone. -->
+<Patch>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/WorkTypeDef[defName="Fishing"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>Defs/ThingDef[
+						defName="RPP_Bot_Kitchen_I" or
+						defName="RPP_Bot_Kitchen_II" or
+						defName="RPP_Bot_Kitchen_III" or
+						defName="RPP_Bot_Kitchen_IV" or
+						defName="RPP_Bot_Kitchen_V" or
+						defName="RPP_Bot_Omni_I" or
+						defName="RPP_Bot_Omni_II" or
+						defName="RPP_Bot_Omni_III" or
+						defName="RPP_Bot_Omni_IV" or
+						defName="RPP_Bot_Omni_V"
+					]/race/mechEnabledWorkTypes[not(li="Fishing")]</xpath>
+					<value>
+						<li>Fishing</li>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<success>Always</success>
+					<xpath>Defs/ThingDef[
+						defName="RPP_Bot_Kitchen_I" or
+						defName="RPP_Bot_Kitchen_II" or
+						defName="RPP_Bot_Kitchen_III" or
+						defName="RPP_Bot_Kitchen_IV" or
+						defName="RPP_Bot_Kitchen_V" or
+						defName="RPP_Bot_Omni_I" or
+						defName="RPP_Bot_Omni_II" or
+						defName="RPP_Bot_Omni_III" or
+						defName="RPP_Bot_Omni_IV" or
+						defName="RPP_Bot_Omni_V"
+					]/race/mechWorkTypePriorities[not(Fishing)]</xpath>
+					<value>
+						<Fishing>4</Fishing>
+					</value>
+				</li>
+			</operations>
+		</match>
+		<nomatch Class="PatchOperationConditional">
+			<xpath>Defs/WorkTypeDef[defName="VCEF_Fishing"]</xpath>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<success>Always</success>
+						<xpath>Defs/ThingDef[
+							defName="RPP_Bot_Kitchen_I" or
+							defName="RPP_Bot_Kitchen_II" or
+							defName="RPP_Bot_Kitchen_III" or
+							defName="RPP_Bot_Kitchen_IV" or
+							defName="RPP_Bot_Kitchen_V" or
+							defName="RPP_Bot_Omni_I" or
+							defName="RPP_Bot_Omni_II" or
+							defName="RPP_Bot_Omni_III" or
+							defName="RPP_Bot_Omni_IV" or
+							defName="RPP_Bot_Omni_V"
+						]/race/mechEnabledWorkTypes[not(li="VCEF_Fishing")]</xpath>
+						<value>
+							<li>VCEF_Fishing</li>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<success>Always</success>
+						<xpath>Defs/ThingDef[
+							defName="RPP_Bot_Kitchen_I" or
+							defName="RPP_Bot_Kitchen_II" or
+							defName="RPP_Bot_Kitchen_III" or
+							defName="RPP_Bot_Kitchen_IV" or
+							defName="RPP_Bot_Kitchen_V" or
+							defName="RPP_Bot_Omni_I" or
+							defName="RPP_Bot_Omni_II" or
+							defName="RPP_Bot_Omni_III" or
+							defName="RPP_Bot_Omni_IV" or
+							defName="RPP_Bot_Omni_V"
+						]/race/mechWorkTypePriorities[not(VCEF_Fishing)]</xpath>
+						<value>
+							<VCEF_Fishing>4</VCEF_Fishing>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</nomatch>
+	</Operation>
+
+</Patch>

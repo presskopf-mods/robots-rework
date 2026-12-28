@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework. Derived from Misc. Robots (Haplo), CC BY-SA 4.0; see CREDITS.md.
+
+     The robots are colony mechs without CompOverseerSubject: vanilla JobGiver_Work does the work search
+     (scanning, closest target, priorities, gates), the mod adds what vanilla only gives overseen mechs:
+       shutdown state, battery recharge with precedence and hysteresis, idle at the station.
+
+     Order (first node that gives a job wins):
+       despawned / downed (vanilla) -> shutdown -> burning -> shelter from threats -> melee threat (non-fleeing robots)
+       -> queued job and orders -> lord duty
+       -> recharge (mandatory: below the recall level, or still below 50 % of a running charge)
+       -> Pick Up And Haul unload (only with that mod)
+       -> emergency work
+       -> recharge (continue: keep charging until full)
+       -> seek allowed area -> normal work -> idle at the station -> idle in the colony.
+     So recharge outranks work below the recall level; a charge above 50 % can be interrupted by emergency work only;
+     normal work waits for 100 %.
+
+     Shelter from threats: while the map has an active threat, a robot with the shelter toggle
+     on docks in its station (Doctor robots: medical work only, else stand by on the pad), else waits in place; the
+     work nodes refuse ordinary work meanwhile. A queued player order is left to the queued-job node (it exempts the
+     robot). Robots with the toggle on no longer stand and melee: the constant tree makes them flee from a hostile
+     within 8 cells; robots with the toggle off or exempt still react to a close melee threat. -->
+<Defs>
+
+	<ThinkTreeDef>
+		<defName>X2_AIRobot</defName>
+		<thinkRoot Class="ThinkNode_Priority">
+			<subNodes>
+
+				<!-- Not on the map (docked, carried): nothing to decide -->
+				<li Class="ThinkNode_Subtree">
+					<treeDef>Despawned</treeDef>
+				</li>
+
+				<li Class="ThinkNode_Subtree">
+					<treeDef>Downed</treeDef>
+				</li>
+
+				<!-- Shutdown state: lie down, no other jobs -->
+				<li Class="AIRobot.ThinkNode_RobotShutdown" />
+
+				<!-- Burning response -->
+				<li Class="ThinkNode_Subtree">
+					<treeDef>AIRobot_BurningResponse</treeDef>
+				</li>
+
+				<!-- Shelter from threats: dock, medical work for Doctor robots, or wait (never ordinary work) -->
+				<li Class="AIRobot.ThinkNode_RobotShelter" />
+
+				<!-- React to a close melee threat, only for robots that do not flee (toggle off or exempt) -->
+				<li Class="AIRobot.ThinkNode_ConditionalRobotFightsBack">
+					<subNodes>
+						<li Class="JobGiver_ReactToCloseMeleeThreat" />
+					</subNodes>
+				</li>
+
+				<!-- Do a queued job -->
+				<li Class="ThinkNode_QueuedJob" />
+
+				<!-- A drafted robot needs a safe footing before it can wait for orders. -->
+				<li Class="JobGiver_MoveToStandable" />
+				<li Class="JobGiver_Orders" />
+
+				<!-- Lord duties -->
+				<li Class="ThinkNode_Subtree">
+					<treeDef>AIRobot_LordDuty</treeDef>
+				</li>
+
+				<!-- Recharge: outranks work below the recall level; a started charge stays below 50 % -->
+				<li Class="AIRobot.ThinkNode_RobotRecharge">
+					<mode>Mandatory</mode>
+				</li>
+
+				<!-- Pick Up And Haul: unload what the robot hauled into its inventory (the mod queues the unload job
+				     from JobGiver_DropUnusedInventory, the queued-job node then starts it). The condition is never
+				     met without that mod. -->
+				<li Class="AIRobot.ThinkNode_ConditionalRobotHasInventory">
+					<subNodes>
+						<li Class="JobGiver_DropUnusedInventory" />
+						<li Class="ThinkNode_QueuedJob" />
+					</subNodes>
+				</li>
+
+				<!-- Emergency work (priority work ordered by the player, fire, rescue ...) -->
+				<li Class="AIRobot.ThinkNode_ConditionalRobotCanWork">
+					<subNodes>
+						<li Class="JobGiver_Work">
+							<emergency>true</emergency>
+						</li>
+					</subNodes>
+				</li>
+
+				<!-- Keep charging until the battery is full -->
+				<li Class="AIRobot.ThinkNode_RobotRecharge">
+					<mode>Continue</mode>
+				</li>
+
+				<!-- Stay in the allowed area (the charge above may use the station outside of it) -->
+				<li Class="JobGiver_SeekAllowedArea" />
+
+				<!-- Normal work -->
+				<li Class="AIRobot.ThinkNode_ConditionalRobotCanWork">
+					<subNodes>
+						<li Class="JobGiver_Work" />
+					</subNodes>
+				</li>
+
+				<!-- Nothing to do: Pick Up And Haul: first unload what is still in the inventory -->
+				<li Class="AIRobot.ThinkNode_RobotUnloadBeforeIdle" />
+
+				<!-- Nothing to do: wait at the recharge station (when it is usable) -->
+				<li Class="AIRobot.ThinkNode_RobotIdleAtStation" />
+
+				<!-- Otherwise idle in the colony -->
+				<li Class="ThinkNode_Tagger">
+					<tagToGive>Idle</tagToGive>
+					<subNodes>
+						<li Class="JobGiver_WanderColony">
+							<maxDanger>None</maxDanger>
+						</li>
+					</subNodes>
+				</li>
+
+				<li Class="JobGiver_WanderAnywhere">
+					<maxDanger>Some</maxDanger>
+				</li>
+
+				<li Class="JobGiver_IdleError" />
+
+			</subNodes>
+		</thinkRoot>
+	</ThinkTreeDef>
+
+	<ThinkTreeDef>
+		<defName>X2_AIRobotConstant</defName>
+		<thinkRoot Class="ThinkNode_Priority">
+			<subNodes>
+				<li Class="ThinkNode_Subtree">
+					<treeDef>Despawned</treeDef>
+				</li>
+				<li Class="ThinkNode_ConditionalCanDoConstantThinkTreeJobNow">
+					<subNodes>
+						<!-- A boarding order takes precedence over seeking cover. -->
+						<li Class="AIRobot.ThinkNode_ConditionalRobotNotShutDown" MayRequire="Ludeon.RimWorld.Odyssey">
+							<subNodes>
+								<li Class="JobGiver_BoardOrLeaveGravship" />
+							</subNodes>
+						</li>
+						<li Class="AIRobot.JobGiver_RobotImminentFlee" />
+					</subNodes>
+				</li>
+				<li Class="ThinkNode_ConditionalCanDoLordJobNow">
+					<subNodes>
+						<li Class="ThinkNode_Subtree">
+							<treeDef>AIRobot_LordDutyConstant</treeDef>
+						</li>
+					</subNodes>
+				</li>
+			</subNodes>
+		</thinkRoot>
+	</ThinkTreeDef>
+
+</Defs>

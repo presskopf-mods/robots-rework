@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- RimWorld 1.7 runs on .NET 10. The game and Harmony are referenced through packages that hold only signatures, so neither has to be
+       installed; versions and checksums are fixed in packages.lock.json. Shared settings: Directory.Build.props. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>RobotsRework</AssemblyName>
+    <RootNamespace>RobotsRework</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>12</LangVersion>
+    <Optimize>true</Optimize>
+    <DefineConstants>RW17</DefineConstants>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- the version of the reference package is the version of the game; a tested build moves it -->
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="[1.7.5041]" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Lib.Harmony.Ref" Version="[3.0.0-rc.11]" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+</Project>

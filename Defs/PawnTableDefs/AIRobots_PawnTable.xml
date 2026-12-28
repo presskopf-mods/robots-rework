@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework. Derived from Misc. Robots (Haplo), CC BY-SA 4.0; see CREDITS.md. -->
+<Defs>
+
+	<!-- Table of the Robots tab. defName kept. Robots are colony mechs without an overseer, so the
+	     vanilla mech columns (energy, overseer, work mode, allowed area) do not apply; the robot columns do. -->
+	<PawnTableDef>
+		<defName>AIRobots</defName>
+		<workerClass>AIRobot.X2_PawnTable_Robots</workerClass>
+		<columns>
+			<li>AIRobot_Rename</li>
+			<li>AIRobot_Label</li>
+			<li>GapTiny</li>
+			<li>AIRobot_Charge</li>
+			<li>AIRobot_State</li>
+			<li>AIRobot_Activation</li>
+			<li>GapTiny</li>
+			<li>AIRobot_AllowedAreaWide</li>
+			<li>RemainingSpace</li>
+		</columns>
+	</PawnTableDef>
+
+</Defs>

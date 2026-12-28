@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Robots Rework. Robots stock for the vanilla traders (as the old Robots_Trader_Patch).
+     Derived from Misc. Robots (Haplo), CC BY-SA 4.0; see CREDITS.md.
+     Every operation is wrapped in a PatchOperationConditional on its target trader, so a missing trader
+     (or one removed by another mod) just skips the operation instead of logging a failed patch. -->
+<Patch>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/TraderKindDef[defName="Orbital_Exotic"]/stockGenerators</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/TraderKindDef[defName="Orbital_Exotic"]/stockGenerators</xpath>
+			<value>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>Robots</tradeTag>
+					<thingDefCountRange>
+						<min>-1</min>
+						<max>2</max>
+					</thingDefCountRange>
+					<price>Expensive</price>
+					<totalPriceRange>
+						<min>1500</min>
+						<max>5000</max>
+					</totalPriceRange>
+				</li>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>Robots</tradeTag>
+					<thingDefCountRange>
+						<min>-2</min>
+						<max>2</max>
+					</thingDefCountRange>
+					<price>Normal</price>
+					<totalPriceRange>
+						<min>1200</min>
+						<max>3000</max>
+					</totalPriceRange>
+				</li>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>Robots</tradeTag>
+					<thingDefCountRange>
+						<min>-2</min>
+						<max>1</max>
+					</thingDefCountRange>
+					<price>Cheap</price>
+					<totalPriceRange>
+						<min>1200</min>
+						<max>3000</max>
+					</totalPriceRange>
+				</li>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
+			<value>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>Robots</tradeTag>
+					<thingDefCountRange>
+						<min>0</min>
+						<max>1</max>
+					</thingDefCountRange>
+					<price>Expensive</price>
+					<totalPriceRange>
+						<min>1500</min>
+						<max>2800</max>
+					</totalPriceRange>
+				</li>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>Robots</tradeTag>
+					<thingDefCountRange>
+						<min>-1</min>
+						<max>1</max>
+					</thingDefCountRange>
+					<price>Normal</price>
+					<totalPriceRange>
+						<min>1200</min>
+						<max>3000</max>
+					</totalPriceRange>
+				</li>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/TraderKindDef[defName="Caravan_Outlander_BulkGoods" or defName="Orbital_BulkGoods"]/stockGenerators</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/TraderKindDef[defName="Caravan_Outlander_BulkGoods" or defName="Orbital_BulkGoods"]/stockGenerators</xpath>
+			<value>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>Robots</tradeTag>
+					<thingDefCountRange>
+						<min>-1</min>
+						<max>1</max>
+					</thingDefCountRange>
+					<price>Normal</price>
+					<totalPriceRange>
+						<min>1000</min>
+						<max>2500</max>
+					</totalPriceRange>
+				</li>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/TraderKindDef[defName="Caravan_Outlander_CombatSupplier" or defName="Orbital_CombatSupplier"]/stockGenerators</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/TraderKindDef[defName="Caravan_Outlander_CombatSupplier" or defName="Orbital_CombatSupplier"]/stockGenerators</xpath>
+			<value>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>Robots</tradeTag>
+					<thingDefCountRange>
+						<min>-1</min>
+						<max>1</max>
+					</thingDefCountRange>
+					<price>Cheap</price>
+					<totalPriceRange>
+						<min>1000</min>
+						<max>1800</max>
+					</totalPriceRange>
+				</li>
+			</value>
+		</match>
+	</Operation>
+
+	<!-- Settlements that sell exotic goods, of the game or of other mods: at most one station of any type and tier, and they buy stations. -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/TraderKindDef[stockGenerators/li/tradeTag="ExoticMisc"][defName=/Defs/FactionDef/baseTraderKinds/li]/stockGenerators</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/TraderKindDef[stockGenerators/li/tradeTag="ExoticMisc"][defName=/Defs/FactionDef/baseTraderKinds/li]/stockGenerators</xpath>
+			<value>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>RobotStations</tradeTag>
+					<thingDefCountRange>
+						<min>0</min>
+						<max>1</max>
+					</thingDefCountRange>
+					<countRange>
+						<min>1</min>
+						<max>1</max>
+					</countRange>
+				</li>
+			</value>
+		</match>
+	</Operation>
+
+</Patch>

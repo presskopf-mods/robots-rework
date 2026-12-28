@@ -1,0 +1,14 @@
+bin/
+obj/
+.build/
+*.user
+*.swp
+# marks the live mod folder; Source/build.sh refuses to build there
+.live-tree
+
+# test mods, built locally
+tools/*/Assemblies/
+__pycache__/
+
+# texture cache written by RimSort's "Optimize textures" (todds) next to every PNG of an active mod; the PNGs are the source
+*.dds

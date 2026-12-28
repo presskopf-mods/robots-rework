@@ -1,0 +1,93 @@
+Robots Rework
+Copyright (c) 2026 presskopf-mods
+
+This work is licensed under the Creative Commons Attribution-ShareAlike 4.0
+International License (CC BY-SA 4.0).
+
+  Legal code:    https://creativecommons.org/licenses/by-sa/4.0/legalcode
+                 (copy in LICENSES/CC-BY-SA-4.0.txt)
+  Human summary: https://creativecommons.org/licenses/by-sa/4.0/
+
+You are free to:
+  Share  - copy and redistribute the material in any medium or format
+  Adapt  - remix, transform, and build upon the material
+for any purpose, even commercially, as long as you follow the license terms:
+  Attribution  - give appropriate credit, provide a link to the license, and
+                 indicate if changes were made.
+  ShareAlike   - if you remix, transform, or build upon the material, you must
+                 distribute your contributions under the same license.
+  No additional restrictions - you may not apply legal terms or technological
+                 measures that legally restrict others from doing anything the
+                 license permits.
+
+No warranties are given.
+
+-------------------------------------------------------------------------------
+Attribution of the original works
+-------------------------------------------------------------------------------
+
+Robots Rework is an adaptation (a derivative work) of the two works below. Code,
+definitions, texts and textures were taken over, restructured and changed for
+RimWorld 1.7; CREDITS.md says who made what.
+
+1. Misc. Robots (packageId Haplo.Miscellaneous.Robots)
+   Author:   Haplo
+   Graphics: mrofa and Vas
+   Source:   https://ludeon.com/forums/index.php?topic=3612.0
+             https://steamcommunity.com/workshop/filedetails/?id=724602224
+   Licence:  CC BY-SA 4.0. The licence file begins: "This code is released
+             under the Creative Commons License Attribution-ShareAlike 4.0
+             International". It does not mention the graphics separately; we
+             read it as covering the whole mod.
+   Haplo's licence also grants Ludeon Studios the use of content derived from
+   Misc. Robots in official releases of RimWorld under CC0 1.0
+   (https://creativecommons.org/publicdomain/zero/1.0/). That grant is Haplo's
+   and covers the material of Misc. Robots only, not the rest of this mod.
+
+2. Misc. Robots++ (packageId Alaestor.MiscRobots.PlusPlus)
+   Authors:  Alaestor, Hultis, VeteranXT; maintained today by cabmoomoo
+   Source:   https://github.com/cabmoomoo/Rimworld-MiscRobotsPlusPlus
+             https://steamcommunity.com/workshop/filedetails/?id=3253308913
+   Licence:  its licence file refers to the licence of the Misc. mods, that is
+             CC BY-SA 4.0, without naming it. Excerpt:
+             "[...] The misc mods are under creative commons and as this is
+             both derivative and dependant; I believe the proper legal
+             terminology can(t) be phrased as "ditto to that"."
+             The page of the original item, now marked as abandoned, adds: "Of
+             course, mod authors, feel free to republish with any changes you
+             want to make."
+             (https://steamcommunity.com/workshop/filedetails/?id=747645520)
+
+-------------------------------------------------------------------------------
+Changes made to the originals
+-------------------------------------------------------------------------------
+
+- The C# code was rewritten for RimWorld 1.7: battery and shutdown, work search,
+  repair, shelter from threats, user interface, loading of old saves.
+- The XML definitions of both mods were moved to RimWorld 1.7, merged and
+  corrected. Parts that had come from the base game were written again.
+- The translations of both mods were merged; outdated texts were removed.
+- The textures and the mod icon show the same pictures, pixel for pixel, except
+  the ER robots and stations of tiers II to V: a white cross on a green field
+  replaces the red cross. Metadata inside the files (dates, program names,
+  colour profiles) was removed.
+  Textures that neither the definitions nor the code use were left out.
+- The preview image is new. It shows robots, stations and the workbench of the
+  two mods in new drawings.
+
+-------------------------------------------------------------------------------
+
+Much of Robots Rework was made with AI tools. This licence covers our own part as
+far as we hold rights in it.
+
+RimWorld, its code and its assets belong to Ludeon Studios and are not covered by
+this licence. Using this mod or passing it on is also subject to the RimWorld EULA
+(https://rimworldgame.com/eula/). That is a rule of the game, not a condition of
+this licence.
+
+Portions of the materials used to create this content/mod are trademarks and/or
+copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This
+content/mod is not official and is not endorsed by Ludeon.
+
+The authors of the original works have not reviewed this mod and do not endorse
+it.
